@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "metrics_rows_exact": 60,
+  "prediction_json_files_byte_identical": 10,
+  "checkpoint_prediction_agreement": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "anatomical_csv_files_byte_identical": [
+    "counts_by_sample_slice_injection_region.csv",
+    "injection_by_region_counts.csv",
+    "injection_by_region_exact_dedup_counts.csv",
+    "injection_by_region_exact_dedup_fractions.csv",
+    "injection_by_region_fractions.csv",
+    "injection_metadata_coverage.csv",
+    "target_area_by_region_matched_counts.csv",
+    "target_area_by_region_matched_fractions.csv",
+    "unmatched_injections.csv"
+  ],
+  "scope": "Frozen V3 re-evaluation and macaque reaggregation from cellular subset; original GPU retraining not rerun; full original all-cells archive not present."
+}

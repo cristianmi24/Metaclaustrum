@@ -1,0 +1,20 @@
+{
+ "C096-Claustrum-CTB555": {
+  "background": 94472,
+  "L-INS-s": 1399,
+  "L-Cla-s": 417
+ },
+ "C077-Claustrum-FB": {
+  "background": 151542
+ },
+ "C075-Claustrum-FB": {
+  "background": 75498,
+  "L-INS-s": 1871,
+  "st左右贴反.实际为右侧st,模糊已补扫，命名为C075-136-O4213-1": 149
+ },
+ "C080-Claustrum-FB": {
+  "background": 166400,
+  "R-Cla-s": 3901,
+  "R-INS-s": 1182
+ }
+}

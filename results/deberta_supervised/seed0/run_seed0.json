@@ -1,0 +1,1 @@
+{"model": "microsoft/deberta-v3-small", "validation_loss": [0.5031895637512207, 0.3928714692592621, 0.3245806396007538], "max_length": 384, "batch_size": 16, "seed": 0, "revision": "a36c739020e01763fe789b4b85e2df55d6180012", "torch": "2.14.1+cu130", "gpu": "Tesla T4"}

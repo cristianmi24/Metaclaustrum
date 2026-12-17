@@ -1,0 +1,37 @@
+{
+ "trials": [
+  {
+   "seed": 1,
+   "sigma": 0.8,
+   "architectures": {
+    "CPCC": {
+     "accuracy": 0.31,
+     "gflops_mean": 1.22700928,
+     "epistemic_silence_rate": 0.0,
+     "energy_saved_pct_vs_baselineA": -11043.931643803766
+    },
+    "BaselineA_Transformer": {
+     "accuracy": 0.19,
+     "gflops_mean": 0.01101056,
+     "epistemic_silence_rate": 0.0,
+     "energy_saved_pct_vs_baselineA": 0.0
+    },
+    "BaselineB_EarlyExit": {
+     "accuracy": 0.19,
+     "gflops_mean": 0.011012608,
+     "epistemic_silence_rate": 0.0,
+     "energy_saved_pct_vs_baselineA": -0.018600325505691018
+    },
+    "BaselineC_Reflective": {
+     "accuracy": 0.23,
+     "gflops_mean": 0.03281350656,
+     "epistemic_silence_rate": 0.0,
+     "energy_saved_pct_vs_baselineA": -198.01850732387814
+    }
+   }
+  }
+ ],
+ "sigmas": [
+  0.8
+ ]
+}

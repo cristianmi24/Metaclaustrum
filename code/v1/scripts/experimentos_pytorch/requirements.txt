@@ -1,0 +1,11 @@
+# CPCC-PyTorch — dependencias mínimas
+# Probado con Python >= 3.10.
+
+torch>=2.1.0          # bucles PC + R-VAE + ODE del freno
+numpy>=1.24.0
+
+# --- Opcionales -----------------------------------------------------------
+# spacy>=3.7           # parser sintáctico completo para M_syntax (Ec. 13);
+#                      # por defecto se usa el checker ligero de cpcc/metrics.py
+# matplotlib>=3.8      # figuras 1-3 a partir de los JSON de results/
+# tqdm>=4.66

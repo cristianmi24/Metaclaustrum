@@ -1,0 +1,5 @@
+experiment,method,auroc,width,seeds
+original_scaled,confidence,0.732,256,5
+original_scaled,recurrent_four,0.435,256,5
+fresh_recalibration,fusion_local,0.755,256,5
+fresh_recalibration,fusion_off,0.755,256,5

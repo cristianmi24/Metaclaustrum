@@ -1,0 +1,15 @@
+split,metric,model,control,n,difference,seed_ci_low,seed_ci_high,primary
+test,auroc,atlas_adaptive,uniform_adaptive,5,-0.0009708647529966,-0.0043868576789985,0.0024451281730051,True
+test,auroc,atlas_adaptive,atlas_static,5,0.0021822770345623,-0.0020474223069875,0.0064119763761122,False
+test,auroc,atlas_adaptive,atlas_perm1_adaptive,5,-0.0005885000862994,-0.0073989825619353,0.0062219823893364,False
+test,auroc,atlas_adaptive,atlas_perm2_adaptive,5,-0.001104278461835,-0.0034235885683595,0.0012150316446895,False
+test,auroc,atlas_adaptive,off,5,0.0009912308544425,-0.0031441300499177,0.0051265917588029,False
+test,auroc,atlas_adaptive,atlas_adaptive__inference_off,5,0.0112829796762356,0.0011165023025875,0.0214494570498837,False
+test,auroc,atlas_adaptive,atlas_adaptive__inference_uniform_adaptive,5,-0.0006429512201702,-0.002398533158699,0.0011126307183585,False
+test,risk_at_85,atlas_adaptive,uniform_adaptive,5,-0.0021145374449338,-0.0196578585461859,0.0154287836563181,False
+test,risk_at_85,atlas_adaptive,atlas_static,5,-0.008446402349486,-0.0207512970748551,0.003858492375883,False
+test,risk_at_85,atlas_adaptive,atlas_perm1_adaptive,5,0.002302496328928,-0.0085247946341344,0.0131297872919906,False
+test,risk_at_85,atlas_adaptive,atlas_perm2_adaptive,5,-0.0034419970631424,-0.0178290413266524,0.0109450472003676,False
+test,risk_at_85,atlas_adaptive,off,5,-0.0051336270190895,-0.0227395674217731,0.012472313383594,False
+test,risk_at_85,atlas_adaptive,atlas_adaptive__inference_off,5,-0.016575624082232,-0.0295158723201124,-0.0036353758443515,False
+test,risk_at_85,atlas_adaptive,atlas_adaptive__inference_uniform_adaptive,5,-0.0035242290748898,-0.0108728097695311,0.0038243516197514,False

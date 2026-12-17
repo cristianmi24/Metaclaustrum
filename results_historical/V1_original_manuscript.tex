@@ -1,0 +1,135 @@
+% Compile with pdflatex twice, or with tectonic Metaclaustrum_NMI.tex.
+% Confirm the author list, affiliations and declarations before submission.
+\documentclass[pdflatex,sn-nature]{sn-jnl}
+\usepackage{graphicx,amsmath,amssymb,booktabs}
+\raggedbottom
+\unnumbered
+\setcitestyle{super,open={},close={}}
+\begin{document}
+\title[Claustrum-inspired metacognitive control]{Claustrum-inspired metacognitive control in a predictive coding prototype}
+\author*{\fnm{Author details to be confirmed}}
+\abstract{Adaptive inference requires a system to recognize when its computations cannot support a reliable answer. Cortico-claustral predictive coding proposes to detect such failures from internal prediction errors. Here we audit two anatomical claims behind this proposal and test a four-channel controller inspired by the macaque claustrum. In mouse tracing data, three singular components captured 96.5\% of squared matrix magnitude using normalized projection volume and 58.3\% using projection density. Mouse expression data showed no consistent threefold claustral enrichment of \textit{Gnao1} and \textit{Oprk1}. Across three seeds and 400 synthetic challenge items per seed, the controller never triggered abstention. The prototype ran 20 recurrent updates per item and used approximately 111 times the estimated floating-point operations of a compact Transformer. These results distinguish anatomical constraints on architecture from the computational conditions required for endogenous abstention.}
+\maketitle
+
+Selective prediction treats abstention as part of the prediction problem. A system can defer an answer when its confidence or another estimate of failure crosses a decision threshold, trading coverage for accuracy on the answered cases\cite{geifman}. In recurrent inference, internal errors offer another source of evidence: their evolution can inform whether the system should continue updating its state or commit to a response. Predictive coding provides a framework for studying this possibility by expressing inference as repeated updates driven by discrepancies between observations and predictions\cite{rao}.
+
+Cortico-claustral predictive coding (CPCC) adds a monitoring loop to this hierarchy. Its motivating manuscript proposes that a variational hub reads cortical error signals and that an inhibitory controller modulates inference or suppresses the answer during an unresolved conflict\cite{caro}. The proposal draws on the anatomical organization of the claustrum. Single-nucleus profiling of 227,750 macaque claustral cells identified 48 transcriptomic cell types. Spatial transcriptomics combined with tracing revealed four projection-selective zones, with differences in glutamatergic composition and a strong ipsilateral bias in preferred connectivity\cite{lei}. This organization motivates parallel monitoring channels. The correspondence between anatomy and computational function remains an empirical question.
+
+Two assumptions need to be tested for such an architecture. The first concerns which properties of the biological measurements survive changes in assay or analysis. The second concerns whether a controller driven by internal signals can suppress an answer on its own and reduce computation. A successful demonstration of the control path in an interactive simulator provides a different test from a calibrated model responding to previously unseen items.
+
+Here we audit mouse tracing and expression claims, inventory the accessible macaque atlas data, and extend CPCC to a controller with four recurrent monitoring channels (Fig.~\ref{fig:overview}). The observatory exposes the four traces, the data provenance and the optional demonstration interventions. We use a separate CPU implementation to evaluate autonomous suppression, the cost of recurrent inference and sensitivity to input noise. We also inspect how the evaluated code routes the four signals back to the cortical hierarchy, because that routing determines which form of zonal control the results can address.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig1_overview.pdf}
+\caption{\textbf{From anatomical observations to a test of endogenous abstention.} \textbf{a,} The macaque atlas motivates four controller channels. An independent mouse atlas audit tests sensitivity to projection metrics and expression assays. \textbf{b,} Prediction-error sensors feed a shared recurrent encoder with four latent heads. Each head drives an inhibitory state. The browser simulator applies zone-local precision feedback, while the CPU implementation evaluated here pools the states by their maximum for precision feedback, step-size control and the suppression gate. \textbf{c,} An episode yields a readout or a brake-triggered abstention. Synthetic challenge items test the latter with stimulus-dependent boosts disabled in the CPU implementation. The diagram depicts software components and information flow.}
+\label{fig:overview}
+\end{figure}
+
+\section{Results}
+
+\subsection{Projection rank depends on the measurement}
+The source manuscript reported that three components captured more than 87.4\% of claustral connectivity variation\cite{caro}. From the Allen Mouse Brain Connectivity Atlas\cite{oh}, we constructed an injection-by-target matrix containing 185 cortical injection experiments that met the claustral projection criterion and 838 target structures. The first three singular components captured 58.30\% of the squared singular-value sum for raw projection density, 60.12\% for log-transformed density and 96.50\% for normalized projection volume (Fig.~\ref{fig:results}a). After averaging injections by area, the corresponding shares for raw density and normalized volume were 78.58\% and 97.99\%. These are uncentred singular-value summaries. Their sensitivity to preprocessing and measurement limits the inference that three dimensions are a general anatomical constraint. The observed statistic describes whole-brain target profiles of injections selected for projections to claustrum.
+
+\subsection{Expression enrichment varies by gene, region and assay}
+The motivating manuscript reported approximately threefold enrichment of \textit{Gnao1} and \textit{Oprk1} in claustrum relative to insula and striatum, with $P<0.001$\cite{caro}. In Allen Mouse Brain Atlas in situ hybridization data\cite{lein}, structure-level claustrum-to-insula and claustrum-to-striatum ratios were 1.07 and 1.49 for \textit{Gnao1} and 0.88 and 3.40 for \textit{Oprk1}. The latter striatal comparison used two datasets. In a separate grid-based analysis of the same atlas, the \textit{Oprk1} ratios were approximately 1.8 and 1.6, respectively. For \textit{Gnao1}, one grid yielded about half the insular expression energy in claustrum (dataset 506, nominal voxel-wise $P=4.4\times10^{-5}$, in the direction of depletion). Spatial dependence and limited biological replication restrict inference from the voxel-level statistic. The pattern across comparisons fails to reproduce a consistent threefold enrichment. These measurements quantify transcript-associated signal. They provide no direct measurement of receptor abundance or inhibitory kinetics.
+
+\subsection{What the macaque atlas constrains in the prototype}
+The local macaque atlas inventory contains a 48-type catalogue, 653,912 spatial observations from 44 left-hemisphere sections of one animal, and retrograde tracing records from four claustral injections with cell counts\cite{lei,portal}. The spatial observations are a different sample from the 227,750 nuclei analysed in the atlas publication. The local export lacks the assignments needed to connect its cell counts and tracing records to the four published projection-selective zones. Accordingly, the atlas motivates the channel count. We used engineering layer groups of 1--4, 5--8, 9--10 and 11--12 for the browser feedback map. Their sensory, semantic, contextual and out-of-distribution labels are proposed roles. Neither the downloaded atlas export nor the challenge runs establishes functional selectivity of these groups.
+
+The TypeScript observatory displays mean disharmony, the maximum brake signal and four channel-specific trajectories. It records the Allen source, query and verification date for the audited constants. Its interactive mode can inject stimulus-dependent boosts to illustrate the suppression path. In PyTorch, four heads produce distinct latent divergences and four brake states. The integration step returns their maximum, which the evaluated agent passes as a scalar to the lattice for every layer. Thus the CPU experiments test a multichannel detector with pooled feedback. They do not isolate an effect of anatomical wiring or zone-local precision gating.
+
+\subsection{The controller did not trigger abstention}
+Experiment 1 used 400 synthetic challenge items per seed, all intended to require an impasse response, with four answer choices. The execution report records zero brake-triggered abstentions across the three seeds after control-only training and calibration. The mean challenge error score $H_{\mathrm E}$ was $0.750\pm0.022$ for CPCC and $0.746\pm0.009$ for the compact Transformer (Table~\ref{tab:challenge}). Because the correct impasse choice appears among the options, the readout can choose it even when the brake is inactive. The chance reference is $H_{\mathrm E}=0.75$ for a uniform readout when all choices are syntactically acceptable. These results provide no evidence of dependable challenge performance or of a controller-induced improvement. The logged thresholds were 0.422, 0.729 and 1.017 for seeds 0--2. In the saved challenge traces, the maximum brake signal ranged from 0.079 to 0.188, well below the suppression threshold of 1 (Fig.~\ref{fig:results}b). The stored disharmony trace averages the channels and therefore cannot establish whether individual channels exceeded their drive threshold.
+
+\begin{table}[htbp]
+\caption{\textbf{Synthetic challenge score and estimated computation.} Values are mean $\pm$ sample s.d. across three seeds, with 400 items per seed. $H_{\mathrm E}$ is the fraction of syntactically acceptable but ungrounded choices. Computational cost is estimated in billions of floating-point operations per item.}
+\label{tab:challenge}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Architecture & $H_{\mathrm E}$ & GFLOPs per item \\
+\midrule
+CPCC & $0.750\pm0.022$ & $1.2270\pm0.0000$ \\
+Transformer & $0.746\pm0.009$ & $0.0110\pm0.0000$ \\
+Early exit & $0.743\pm0.020$ & $0.0110\pm0.0000$ \\
+Reflective controller & $0.740\pm0.009$ & $0.0333\pm0.0105$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The settling budget dominated estimated computation}
+The prototype used 1.2270 estimated GFLOPs per challenge item, approximately 111 times the Transformer estimate of 0.0110 GFLOPs. In experiment 2, the same CPCC cost and 20-step settling duration held for both simple and complex inputs. The 20-step minimum budget allowed two sensor samples. The weak controller signal left the allocated budget at that floor. In the recorded example, the governed and ungoverned trajectories both showed a decrease in the object-level objective. For seed 0 at step 20, it fell from approximately 10.56 to 10.13 with the controller and to 10.09 with the controller clamped off (Fig.~\ref{fig:results}c). These finite traces provide no evidence of the limit cycle proposed in the motivating manuscript.
+
+In experiment 3, Gaussian corruption of the input embeddings at standard deviations 0.1, 0.2, 0.4 and 0.8 did not trigger controlled abstention. Mean CPCC accuracy across seeds ranged from 0.257 to 0.280 over the four noise levels, compared with 0.220--0.230 for the Transformer. Results remained close to the 0.25 chance reference and showed no monotonic degradation. This experiment leaves robustness under noise unresolved.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig2_results.pdf}
+\caption{\textbf{Atlas sensitivity and controller diagnostics.} \textbf{a,} Share of the squared singular-value sum captured by the first three components of the experiment-by-target matrix. The vertical line marks the 87.4\% claim in the motivating manuscript. \textbf{b,} Peak pooled brake signal across the three saved challenge traces per seed. The dashed line marks the suppression threshold ($C=1$). \textbf{c,} Object-level objective for a recorded paradoxical input (seed 0, experiment 2), aligned to the first 20 updates. The ungoverned trajectory uses the same cortical network with $C$ clamped to zero. Panels \textbf{b} and \textbf{c} are diagnostics from saved traces.}
+\label{fig:results}
+\end{figure}
+
+\section{Discussion}
+
+The atlas audit supports using the primate claustrum as a source of architectural hypotheses while putting limits on two quantitative claims. The apparent low rank of the mouse projection matrix varies with projection metric and averaging, and the expression audit yields a mixed pattern across genes and comparisons. The macaque atlas directly supports regional heterogeneity. Its four projection-selective zones give a rationale for parallel channels, while their proposed computational roles and precision connections require independent validation.
+
+The computational experiments expose a failure mode in the mechanism proposed to turn monitoring into abstention. A leaky integrator with rectified input can approach the recent magnitude of its drive. A threshold on its state can therefore remain unreachable even if individual divergence signals occasionally exceed the input threshold. The saved traces establish a wide margin between observed brake peaks and the suppression criterion. They leave open whether the principal obstacle is weak separation of control and challenge inputs, insufficient accumulation time, threshold choice, or a combination of these. The minimum budget governed the allocation in the recorded runs. The early-stop test used a self-normalized gradient statistic that was poorly suited to detecting gradual convergence. The lattice objective also uses within-layer reconstruction and detaches settling states before supervised readout training. These implementation choices limit the comparison with the original hierarchical learning proposal. Estimates of floating-point operations quantify arithmetic work under the accounting scheme. Electrical energy and hardware-matched latency were outside this comparison.
+
+The study has three main experimental limits. First, one epoch of control-only training and near-chance scores restrict comparison with the source manuscript's reported $7.6\times10^8$-weight architecture\cite{caro}. Second, an all-unanswerable challenge with an impasse option cannot establish selective risk at a useful coverage, and the tokenizer construction used evaluation prompt text. Third, pooled feedback in the evaluated agent means these trials cannot adjudicate whether zone-local feedback or biological weighting improves performance. The atlas-derived ratio contributed to the parameterization, while the experimental operating threshold was fitted to control traces and therefore independent of the ratio for a fixed set of those traces.
+
+A test of endogenous abstention would require a mixed evaluation of answerable and unanswerable items, held-out vocabulary construction, and a readout control that scores explicit answer selection separately from brake-triggered suppression. A matched comparison of scalar, pooled multichannel and zone-local feedback would then identify which part of the architecture contributes to selective risk and compute. The current contribution is an auditable prototype and an empirical boundary on what its endogenous controller achieves under the tested operating conditions.
+
+\section{Methods}
+
+\subsection{Mouse projection matrix and singular-value analysis}
+The Allen public API query for the connectivity product returned 2,331 non-failed experiments. For claustrum (structure 583), 285 met the stated projection-volume criterion of at least $0.01\,\mathrm{mm}^3$. Injection sites were inferred from the highest-volume injection unionize meeting the ontology-depth rule. We retained 185 experiments assigned to cortical plate and extracted bilateral target unionizes, taking the maximum available value per target and filling missing entries with zero. The audit considered projection density, its $\log(1+x)$ transform, and projection volume normalized by injection volume. An additional analysis averaged profiles by inferred injection area. The share captured by three components is $\sum_{i=1}^{3}\sigma_i^2/\sum_i\sigma_i^2$, with $\sigma_i$ the singular values of the uncentred matrix. Target ontology terms can aggregate signals across nested structures. The sampling and matrix definitions therefore constrain the result. API filters and cache locations are recorded with the analysis in the repository.
+
+\subsection{Mouse gene expression and macaque atlas inventory}
+Structure-level expression energy was extracted from Allen in situ hybridization unionizes for claustrum (583), agranular insular area (95) and striatum (477). Available dataset counts per gene were three for \textit{Gnao1} and two each for \textit{Oprk1} and \textit{Gria1}. Regional folds compare means of the available dataset summaries. Separately, we aligned 200-$\mu$m expression grids for the compatible P56 reference-space datasets to majority labels from $2\times2\times2$ blocks of the 100-$\mu$m CCF annotation\cite{wang}. We retained nonnegative expression-energy voxels within the claustral, insular leaf and striatal masks. Grid folds compare means within each mask, and nominal two-sided Welch tests summarize differences under a voxel independence assumption. These are descriptive exploratory checks. The readout of \textit{Gnao1} (a G-protein subunit), \textit{Oprk1} (a receptor gene) and \textit{Gria1} (an AMPA-receptor subunit) enters the software as a dimensionless expression ratio. For macaque, cell-type metadata, per-section cell coordinates and aggregate tracing counts were inventoried from the Digital Brain portal\cite{portal}.
+
+\subsection{Predictive coding and four-channel monitoring}
+The prototype has 12 cortical layers, a 32-dimensional input embedding and 64-dimensional cortical states. The input embedding initializes the cortical states through learned projections. The evaluated lattice computes the within-layer residual $\varepsilon_l=x_l-g_l(x_l)$, with an attention block and a multilayer perceptron in each $g_l$. The configured top prior is unused by the objective in this path. The implemented object-level objective and monitored divergence are
+\begin{equation}
+ F_{\mathrm O}=\tfrac12\sum_{l=1}^{L}\left(\operatorname{mean}\big[(\Pi_l\varepsilon_l)^2\big]-\operatorname{mean}\big[\log\operatorname{diag}\Pi_l\big]\right),
+ \qquad
+ D_z=D_{\mathrm{KL}}\!\left(q_z\,\Vert\,\mathcal N(0,I_3)\right).
+\end{equation}
+Here $\Pi_l$ is the diagonal precision and $q_z$ is the diagonal Gaussian from recurrent head $z$. The square is elementwise and the residual term is averaged over the batch, token and feature dimensions. Inference uses bounded multiplicative state updates. The sensor bank uses a Jacobian-probe statistic as the default error signal. It samples every 100 simulated ms and feeds a four-sample, zero-padded history to the shared recurrent encoder. Each of the four heads has three latent coordinates. The hub combines reconstruction from a separate global latent head with regularization by the mean of the four divergences during training.
+
+The zonal controller integrates a rectified drive with fourth-order Runge--Kutta and holds $D_z$ fixed between sensor samples:
+\begin{equation}
+ \tau_C\dot C_z=-C_z+[D_z-\theta]_+,
+ \qquad C=\max_z C_z.
+\end{equation}
+The time constant is $0.25$ simulated s. In the evaluated Python path, precision is scaled by $\exp(-\beta_l C)$ and the update size is $\eta_0/(1+\gamma C)$. The browser implementation additionally uses separate $C_z$ values for layer-group precision, alongside display interventions when enabled. In the CPU runs, $C>1$ suppresses the answer. A separate early-stop test compares the maximum gradient normalized by its own maximum plus a small constant with $10^{-3}$. The statistic stays near one for non-negligible gradients, making it insensitive to most changes in absolute gradient magnitude. A run starts with a base allocation of four updates, but the implemented lower limit of two sensor periods imposes 20 updates on the allocated budget. The budget can grow with $\int C\,dt$ up to a cap of 64 updates.
+
+The structure-level claustral expression means give $r=(11.74+1.93)/20.99\approx0.651$. The Python ratio parameterization is $\theta=\alpha/r$ when no threshold override is supplied. The reported experiments instead calibrated $\theta$ to the mean plus two population standard deviations of per-item peak mean disharmony on well-posed training controls and set $\alpha=\theta r$. The browser's default demonstration operates at its own nominal operating point of $\theta=1.2$ before interactive modulation. Calibration places these thresholds on a software operating scale.
+
+\subsection{Synthetic evaluation and computational accounting}
+All reported model runs used CPU, the small configuration, seeds 0--2, and one training epoch. Experiment 1 trained on 250 resolvable controls and evaluated 134 self-referential paradoxes, 133 contextual contradictions and 133 out-of-distribution challenges per seed. The compact Transformer, confidence-based early exit and reflective model were trained on the same type of controls. The impasse choice was available in the multiple-choice evaluation. Brake-triggered suppression forced the designated impasse choice. Otherwise the chosen index came from the model readout. The readout is trained with cross-entropy on detached settled states. The reported $H_{\mathrm E}$ score applies a deterministic syntax screen and checks the selected choice against task labels. Experiment 2 used 100 training controls and a 300-step randomized schedule drawing from simple and complex pools. Experiment 3 trained on 100 controls and evaluated 100 resolvable items per seed and noise level. Perturbations were additive Gaussian noise in the model input embedding. The prototype tokenizers were built with evaluation prompt text available, without evaluation answer labels in supervised training.
+
+Run-level results are summarized descriptively over three seeds. Floating-point operations were estimated with module hooks. The CPCC count multiplies the measured forward estimate for a settling update by three to approximate the forward update and its gradient computation, then adds recurrent encoder work at sensor updates. For baselines it counts the invoked forward modules. This estimate omits some operations outside the instrumented modules. No power measurements, matched-scale comparisons or significance tests on model scores were performed.
+
+\section*{Data availability}
+The source atlases are available from the Allen Institute\cite{oh,lein,wang} and the Digital Brain portal\cite{lei,portal}. The working repository contains the mouse analysis outputs under \texttt{replication/biological}, the macaque acquisition manifest under \texttt{replication/biological/macaque}, and the run records under \texttt{replication/cpcc\_pytorch/results}. A public archive for this revision is pending author confirmation.
+
+\section*{Code availability}
+The project repository is \href{https://github.com/cristianmi24/Metaclaustrum-main}{Metaclaustrum-main}. The evaluated working tree contains \texttt{replication/cpcc\_pytorch}, \texttt{replication/biological/verify\_allen\_data.py}, and the TypeScript observatory under \texttt{src}. The evaluated revision and its derived data require an archival release for independent access.
+
+\section*{Author declarations}
+Authorship, affiliations, contributions, funding and competing interests are pending author confirmation.
+
+\section*{AI assistance}
+OpenAI Codex assisted with manuscript drafting, source and code review, and preparation of the editable plotting code. The figures were rendered from explicit schematic primitives and archived numeric values. Author review and approval are pending.
+
+\begin{thebibliography}{8}
+\bibitem{geifman} Geifman, Y. \& El-Yaniv, R. Selective classification for deep neural networks. \textit{Adv. Neural Inf. Process. Syst.} \textbf{30} (2017). \url{https://arxiv.org/abs/1705.08500}
+\bibitem{rao} Rao, R. P. N. \& Ballard, D. H. Predictive coding in the visual cortex: a functional interpretation of some extra-classical receptive-field effects. \textit{Nat. Neurosci.} \textbf{2}, 79--87 (1999). \url{https://doi.org/10.1038/4580}
+\bibitem{caro} Caro, M. F. et al. Endogenous metacognitive governance via cortico-claustrum predictive coding loops. Project manuscript, PDF version archived locally (2026).
+\bibitem{lei} Lei, Y. et al. Single-cell spatial transcriptome atlas and whole-brain connectivity of the macaque claustrum. \textit{Cell} \textbf{188}, 3863--3881.e25 (2025). \url{https://doi.org/10.1016/j.cell.2025.02.037}
+\bibitem{oh} Oh, S. W. et al. A mesoscale connectome of the mouse brain. \textit{Nature} \textbf{508}, 207--214 (2014). \url{https://doi.org/10.1038/nature13186}
+\bibitem{lein} Lein, E. S. et al. Genome-wide atlas of gene expression in the adult mouse brain. \textit{Nature} \textbf{445}, 168--176 (2007). \url{https://doi.org/10.1038/nature05453}
+\bibitem{portal} Digital Brain. Macaque Claustrum Atlas data portal. \url{https://macaque.digital-brain.cn/}
+\bibitem{wang} Wang, Q. et al. The Allen Mouse Brain Common Coordinate Framework: a 3D reference atlas. \textit{Cell} \textbf{181}, 936--953.e20 (2020). \url{https://doi.org/10.1016/j.cell.2020.04.007}
+\end{thebibliography}
+\end{document}

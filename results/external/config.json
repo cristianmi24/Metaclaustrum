@@ -1,0 +1,28 @@
+{
+  "design": {
+    "task": "external",
+    "epochs": 25,
+    "batch": 256,
+    "width": 96,
+    "hashes": {
+      "matrix": "bcc223c940a768d69a70724f43642b23464420e2bde4c0a64305215491ed3814",
+      "train_metadata": "35f6aad6ed0fcef46ed650e1d2c5a5b7fb14beff26e5a32ba178805ce0191611",
+      "train_features": "04dae5815d3eecbc4933b0a12aeea98fc950ca57f356e44fd2159461122d1598",
+      "val_metadata": "48a1625da24ceb05acdf14e177b89a7eac4c31533d1f7ccf4a1aab52cc73c48e",
+      "val_features": "9ca54ecb550c6f7c52f3de6eaf1af48f2f586cefbb6c8f63190b967750a6cbc2",
+      "calibration_metadata": "84fbdb948df10a2373c86b3d07d2f3ed50dd14bc6ce7979784897814914cf274",
+      "calibration_features": "5f043221b469aa69471678ed1526401d6771f7cb4523da24773c5f50bfd8511c",
+      "test_metadata": "5470678ffdaa048f60284405ffc7a7f789ff6c56ef12faf4eb148965b04fcc99",
+      "test_features": "23d7dcedd3d7bc176d6d9af73afc5b1287504789e8afb51d5f52245202fb7093"
+    },
+    "code": {
+      "train.py": "97184b755cce63c7c3fb7d5c2385997fbd0ec283191c4af3dc178f4ba5d0ba5e",
+      "model.py": "e584b855f7334e8784986e509f5bffd6e7c4b5144385c740b692fa24a05c2ce4",
+      "evaluate.py": "68baead64e8c631296feca004901c2b3c086c42e0ad529c22be3f370c1664f16"
+    }
+  },
+  "device": "cuda",
+  "torch": "2.14.1+cu130",
+  "python": "3.13.18",
+  "gpu": "Tesla T4"
+}

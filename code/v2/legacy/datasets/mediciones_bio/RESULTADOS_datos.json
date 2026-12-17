@@ -1,0 +1,289 @@
+{
+ "claim1": {
+  "claim": 1,
+  "n_connproj_total": 2331,
+  "n_connproj_reaching_CLA": 285,
+  "n_cortical_injections_reaching_CLA": 185,
+  "injected_areas": {
+   "Isocortex": 104,
+   "HPF": 31,
+   "OLF": 25,
+   "BLA": 3,
+   "BMA": 3,
+   "MO": 3,
+   "ORB": 2,
+   "RHP": 2,
+   "CLA": 2,
+   "ENT": 2,
+   "VIS": 2,
+   "ACA": 1,
+   "LA": 1,
+   "ENTl": 1,
+   "AI": 1,
+   "ACAv": 1,
+   "EPd": 1
+  },
+  "svd_cumvar_top3": {
+   "experimentos x estructuras, projection_density": 0.5829835314611721,
+   "experimentos x estructuras, projection_density, log1p": 0.6011725775774754,
+   "experimentos x estructuras, normalized_projection_volume": 0.9649610216961536,
+   "areas_inyectadas x estructuras, projection_density": 0.7858016972415863,
+   "areas_inyectadas x estructuras, normalized_projection_volume": 0.9798845283621848
+  },
+  "matrix_shape": {
+   "rows": 185,
+   "cols": 838
+  },
+  "top_injected_areas": {
+   "Isocortex": 104,
+   "HPF": 31,
+   "OLF": 25,
+   "BLA": 3,
+   "BMA": 3,
+   "MO": 3,
+   "ORB": 2,
+   "RHP": 2,
+   "CLA": 2,
+   "ENT": 2,
+   "VIS": 2,
+   "ACA": 1
+  },
+  "top_target_structures": [
+   {
+    "id": 1,
+    "acronym": "TMv"
+   },
+   {
+    "id": 2,
+    "acronym": "SSp-m6b"
+   },
+   {
+    "id": 4,
+    "acronym": "IC"
+   },
+   {
+    "id": 6,
+    "acronym": "int"
+   },
+   {
+    "id": 7,
+    "acronym": "PSV"
+   },
+   {
+    "id": 8,
+    "acronym": "grey"
+   },
+   {
+    "id": 9,
+    "acronym": "SSp-tr6a"
+   },
+   {
+    "id": 10,
+    "acronym": "SCig"
+   },
+   {
+    "id": 12,
+    "acronym": "IF"
+   },
+   {
+    "id": 15,
+    "acronym": "PT"
+   },
+   {
+    "id": 17,
+    "acronym": "SCiw"
+   },
+   {
+    "id": 19,
+    "acronym": "IG"
+   },
+   {
+    "id": 20,
+    "acronym": "ENTl2"
+   },
+   {
+    "id": 21,
+    "acronym": "lotg"
+   },
+   {
+    "id": 22,
+    "acronym": "PTLp"
+   }
+  ]
+ },
+ "claim2": {
+  "claim": 2,
+  "genes": {
+   "Gnao1": {
+    "datasets": 507,
+    "mean_expression_energy": {
+     "CLA": 11.737523333333334,
+     "AI": 11.006086666666667,
+     "STR": 7.892263333333333
+    },
+    "mean_expression_density": {
+     "CLA": 0.0762745,
+     "AI": 0.0719276,
+     "STR": 0.052663666666666664
+    },
+    "n": {
+     "CLA": 3,
+     "AI": 3,
+     "STR": 3
+    },
+    "fold_CLA_vs_AI": 1.0664574692912347,
+    "fold_CLA_vs_STR": 1.4872189177671467,
+    "welch_CLA_vs_AI_datasets": {
+     "t": 0.08208714630962084,
+     "p": 0.9387270999517096,
+     "n": 3
+    },
+    "welch_CLA_vs_STR_datasets": {
+     "t": 0.4158306971803429,
+     "p": 0.6993085575257088,
+     "n": 3
+    }
+   },
+   "Oprk1": {
+    "datasets": 100145378,
+    "mean_expression_energy": {
+     "CLA": 1.931889,
+     "AI": 2.202825,
+     "STR": 0.567682
+    },
+    "mean_expression_density": {
+     "CLA": 0.013274405000000001,
+     "AI": 0.014782690000000001,
+     "STR": 0.004496105
+    },
+    "n": {
+     "CLA": 2,
+     "AI": 2,
+     "STR": 2
+    },
+    "fold_CLA_vs_AI": 0.8770052092199789,
+    "fold_CLA_vs_STR": 3.403118295101835
+   },
+   "Gria1": {
+    "datasets": 81790722,
+    "mean_expression_energy": {
+     "CLA": 20.98925,
+     "AI": 19.8413,
+     "STR": 19.4555
+    },
+    "mean_expression_density": {
+     "CLA": 0.13349650000000002,
+     "AI": 0.12275900000000001,
+     "STR": 0.12084349999999999
+    },
+    "n": {
+     "CLA": 2,
+     "AI": 2,
+     "STR": 2
+    },
+    "fold_CLA_vs_AI": 1.0578565920579799,
+    "fold_CLA_vs_STR": 1.07883374881139
+   }
+  }
+ },
+ "claim2_grids": {
+  "claim": "2b",
+  "genes": {
+   "Gnao1": {
+    "506": {
+     "sds": 506,
+     "n_vox_CLA": 59,
+     "n_vox_insular": 758,
+     "n_vox_striatum": 2758,
+     "mean_CLA": 0.5470300369338841,
+     "mean_insular": 1.104097787799901,
+     "welch_CLA_vs_insular": {
+      "t": -4.303902471726858,
+      "p": 4.398978025013465e-05
+     },
+     "mean_striatum": 0.9260535805884357,
+     "welch_CLA_vs_striatum": {
+      "t": -3.1783230439098245,
+      "p": 0.0023018398557914255
+     }
+    },
+    "507": {
+     "skipped": "reference_space 10"
+    },
+    "508": {
+     "skipped": "reference_space 10"
+    },
+    "72081553": {
+     "sds": 72081553,
+     "n_vox_CLA": 53,
+     "n_vox_insular": 756,
+     "n_vox_striatum": 2746,
+     "mean_CLA": 11.885006712352551,
+     "mean_insular": 12.898801527022334,
+     "welch_CLA_vs_insular": {
+      "t": -0.7713439780569962,
+      "p": 0.4434605128431759
+     },
+     "mean_striatum": 14.896287440078245,
+     "welch_CLA_vs_striatum": {
+      "t": -2.3674995161667494,
+      "p": 0.021528037538708418
+     }
+    }
+   },
+   "Oprk1": {
+    "69258238": {
+     "skipped": "reference_space 10"
+    },
+    "80517217": {
+     "sds": 80517217,
+     "n_vox_CLA": 49,
+     "n_vox_insular": 692,
+     "n_vox_striatum": 2454,
+     "mean_CLA": 0.15880542191718297,
+     "mean_insular": 0.08795826170583262,
+     "welch_CLA_vs_insular": {
+      "t": 1.17539904760789,
+      "p": 0.24500582289907985
+     },
+     "mean_striatum": 0.09832585712381892,
+     "welch_CLA_vs_striatum": {
+      "t": 1.0262253959410417,
+      "p": 0.309801637987994
+     }
+    },
+    "100145378": {
+     "skipped": "reference_space 10"
+    }
+   },
+   "Gria1": {
+    "524": {
+     "error": "HTTPError('404 Client Error: Not Found for url: http://api.brain-map.org/grid_data/download/524?image_type=expression&resolution=1')"
+    },
+    "526": {
+     "skipped": "reference_space 10"
+    },
+    "79591719": {
+     "sds": 79591719,
+     "n_vox_CLA": 51,
+     "n_vox_insular": 745,
+     "n_vox_striatum": 2761,
+     "mean_CLA": 8.67024738233613,
+     "mean_insular": 9.297596937227063,
+     "welch_CLA_vs_insular": {
+      "t": -0.4654173731242922,
+      "p": 0.6433896193247992
+     },
+     "mean_striatum": 10.824148872037032,
+     "welch_CLA_vs_striatum": {
+      "t": -1.640176520455929,
+      "p": 0.10702231934401119
+     }
+    },
+    "81790722": {
+     "skipped": "reference_space 10"
+    }
+   }
+  }
+ }
+}

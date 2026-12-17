@@ -1,0 +1,22 @@
+{
+  "synthetic": {
+    "rows": 150,
+    "completed": 35,
+    "max_abs_recomputed_delta": 4.6134313602674837e-07
+  },
+  "external": {
+    "rows": 450,
+    "completed": 35,
+    "max_abs_recomputed_delta": 2.9246520982795232e-08
+  },
+  "synthetic_baselines": {
+    "rows": 30,
+    "completed": 10,
+    "max_abs_recomputed_delta": 1.1102230246251565e-16
+  },
+  "deberta_supervised": {
+    "rows": 3,
+    "AUROC_AUPRC_threshold_verified": true
+  },
+  "discrepancies_gt_0.0002": []
+}

@@ -1,0 +1,299 @@
+{
+  "source_doi": "10.12412/BSDC.1714460320.30001",
+  "files": {
+    "brain_region.zip": {
+      "bytes": 443216,
+      "sha256": "90e3dac3ac9865f8c4b82ecf2c11a094e1cd3758808684249560a2c728f7b99e",
+      "members": 44
+    },
+    "cell_density.zip": {
+      "bytes": 43363,
+      "sha256": "4448eb06a509852a4bc6816fa26da5d3b6534097a857c9e3e5795cd7d459937c",
+      "members": 2
+    },
+    "cell_type.zip": {
+      "bytes": 1930,
+      "sha256": "8c1ea95535143fbd11c41f75b5b63401c34c209f18f5a6da8ea9a1135b408278",
+      "members": 1
+    },
+    "connectome_template_region.zip": {
+      "bytes": 1525,
+      "sha256": "32b538cb88457bb9a653385cd985ebff018f3d374a78cd398892de5b3fc4e41a",
+      "members": 2
+    },
+    "marker_gene.zip": {
+      "bytes": 2782608,
+      "sha256": "dfa08eae38abdd3fd23798821cf3a2df80af98ca532d6705f88558504d1f7703",
+      "members": 1
+    },
+    "slice_location.zip": {
+      "bytes": 246,
+      "sha256": "b5c3e761fb67f9b2e0cc30b233f38aecabb7876db75be16c1161f4dae1c36749",
+      "members": 0
+    },
+    "connectome-ntp-json-corr-20240305.zip": {
+      "bytes": 12097882,
+      "sha256": "25144406e65e85566fba973a8836693d378bff946a8c6b948c84f28d7e1db6cc",
+      "members": 199
+    },
+    "injection_sites_info.csv": {
+      "bytes": 23454,
+      "sha256": "16f350816665544acb37e5d3269026573d866f3961da73c13c071e06306cb8b5"
+    },
+    "sample_info.xlsx": {
+      "bytes": 17455,
+      "sha256": "9dc1a142ec4b3610784e60048e21837d18c0689678c6fc88036e97c44f920030"
+    },
+    "readme.txt": {
+      "bytes": 533,
+      "sha256": "d1e65ca784bce2cb27ed30e77439be0b89e4b845befb6a2ef3a37130827f54ea"
+    }
+  },
+  "tables": {
+    "cell_density_20240202.parquet": {
+      "rows": 5,
+      "columns": [
+        "cell_type_id",
+        "3",
+        "31",
+        "47",
+        "14",
+        "34",
+        "24",
+        "29",
+        "35",
+        "26",
+        "45",
+        "20",
+        "41",
+        "22",
+        "2",
+        "21",
+        "28",
+        "8",
+        "42",
+        "38",
+        "15",
+        "18",
+        "9",
+        "40",
+        "4",
+        "5",
+        "33",
+        "30",
+        "39",
+        "32",
+        "1",
+        "43",
+        "7",
+        "19",
+        "23",
+        "11",
+        "46",
+        "37",
+        "25",
+        "16",
+        "13",
+        "6",
+        "12",
+        "48",
+        "17",
+        "10",
+        "44",
+        "27",
+        "36"
+      ],
+      "non_null": {
+        "cell_type_id": 5,
+        "3": 5,
+        "31": 5,
+        "47": 5,
+        "14": 5,
+        "34": 5,
+        "24": 5,
+        "29": 5,
+        "35": 5,
+        "26": 5,
+        "45": 5,
+        "20": 5,
+        "41": 5,
+        "22": 5,
+        "2": 5,
+        "21": 5,
+        "28": 5,
+        "8": 5,
+        "42": 5,
+        "38": 5,
+        "15": 5,
+        "18": 5,
+        "9": 5,
+        "40": 5,
+        "4": 5,
+        "5": 5,
+        "33": 5,
+        "30": 5,
+        "39": 5,
+        "32": 5,
+        "1": 5,
+        "43": 5,
+        "7": 5,
+        "19": 5,
+        "23": 5,
+        "11": 5,
+        "46": 5,
+        "37": 5,
+        "25": 5,
+        "16": 5,
+        "13": 5,
+        "6": 5,
+        "12": 5,
+        "48": 5,
+        "17": 5,
+        "10": 5,
+        "44": 5,
+        "27": 5,
+        "36": 5
+      },
+      "zone_like_columns": []
+    },
+    "total_cell_density_20240202.parquet": {
+      "rows": 3790,
+      "columns": [
+        "gene_area",
+        "celltype_pred",
+        "cell_count",
+        "cell_type_id",
+        "class",
+        "subclass",
+        "chip"
+      ],
+      "non_null": {
+        "gene_area": 3790,
+        "celltype_pred": 3790,
+        "cell_count": 3790,
+        "cell_type_id": 3790,
+        "class": 3790,
+        "subclass": 3790,
+        "chip": 3790
+      },
+      "zone_like_columns": []
+    },
+    "cell_type_type20240111.parquet": {
+      "rows": 48,
+      "columns": [
+        "cell_type_id",
+        "class",
+        "subclass",
+        "cell_type"
+      ],
+      "non_null": {
+        "cell_type_id": 48,
+        "class": 48,
+        "subclass": 48,
+        "cell_type": 48
+      },
+      "zone_like_columns": []
+    },
+    "marker_gene_type20240204_v1.csv": {
+      "rows": 87209,
+      "columns": [
+        "no",
+        "cell_type_id",
+        "gene_name",
+        "mean_expression_value",
+        "avg_log2_fold_change",
+        "p_value",
+        "p_value_adj"
+      ],
+      "non_null": {
+        "no": 87209,
+        "cell_type_id": 87209,
+        "gene_name": 87209,
+        "mean_expression_value": 87209,
+        "avg_log2_fold_change": 87209,
+        "p_value": 87209,
+        "p_value_adj": 87209
+      },
+      "zone_like_columns": []
+    },
+    "injection_sites_info": {
+      "rows": 171,
+      "columns": [
+        "injection_id",
+        "sample_id",
+        "injection_area",
+        "tracer",
+        "total_detected_ extrinsic_cells",
+        "central_slice_of_injection_site",
+        "hemisphere",
+        "injection_volume",
+        "layer",
+        "injection_date",
+        "perfusion_date",
+        "survival_time"
+      ],
+      "non_null": {
+        "injection_id": 171,
+        "sample_id": 168,
+        "injection_area": 171,
+        "tracer": 171,
+        "total_detected_ extrinsic_cells": 0,
+        "central_slice_of_injection_site": 28,
+        "hemisphere": 171,
+        "injection_volume": 112,
+        "layer": 27,
+        "injection_date": 125,
+        "perfusion_date": 148,
+        "survival_time": 118
+      },
+      "zone_like_columns": []
+    },
+    "sample_info": {
+      "rows": 113,
+      "columns": [
+        "no",
+        "project",
+        "species",
+        "sample_id",
+        "age",
+        "gender",
+        "date_of_birth",
+        "slice_count",
+        "interval"
+      ],
+      "non_null": {
+        "no": 105,
+        "project": 103,
+        "species": 103,
+        "sample_id": 113,
+        "age": 106,
+        "gender": 107,
+        "date_of_birth": 107,
+        "slice_count": 107,
+        "interval": 113
+      },
+      "zone_like_columns": []
+    }
+  },
+  "geometry": {
+    "section_files": 44,
+    "polygon_counts_by_region_id": {
+      "347": 49,
+      "1602": 40,
+      "677": 58,
+      "268": 21
+    }
+  },
+  "connectome": {
+    "cell_files": 66,
+    "nonempty_cell_files": 0
+  },
+  "candidate_marker_rows": 141,
+  "injections": {
+    "rows": 171,
+    "samples": 78,
+    "raw_area_labels": 100,
+    "nonmissing_extrinsic_count": 0
+  },
+  "zone_mapping_status": "not established: require official projection-zone assignments or registered masks and connectivity/cell records"
+}

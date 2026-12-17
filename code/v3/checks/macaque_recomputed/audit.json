@@ -1,0 +1,66 @@
+{
+  "source_doi": "10.12412/BSDC.1714460320.30001",
+  "original_archive_sha256": "4d37f3a7a6dece3d24a5e917dc7ffecbb0ae127aaa0758d1ee82b55842edfeb1",
+  "cell_extract_sha256": "94f3fe9fc03be27c84153c444c433bb6b11f2c56d29320e9f964082500019f35",
+  "injection_metadata_sha256": "16f350816665544acb37e5d3269026573d866f3961da73c13c071e06306cb8b5",
+  "root_slice_files": 5226,
+  "nonempty_slice_files": 2487,
+  "sample_ids_with_slice_files": 58,
+  "sample_ids_with_cell_records": 51,
+  "raw_cell_records": 191478,
+  "exact_duplicate_records_within_slice": 22,
+  "coordinates_nonmissing": {
+    "x": 191478,
+    "y": 191478,
+    "rx": 191478,
+    "ry": 191478
+  },
+  "raw_joint_table_verified": true,
+  "injection_ids_export": 99,
+  "injection_ids_metadata": 171,
+  "matched_injection_ids": 97,
+  "matched_cell_records": 189896,
+  "unmatched_cell_records": 1582,
+  "unmatched_ids": {
+    "C060-Inj-FB-H-FB": 413,
+    "C081-Inj-FB-H-FB": 1169
+  },
+  "matched_target_area_labels": 66,
+  "region_labels": [
+    "L-Cla-s",
+    "L-Cla_AchE-s",
+    "L-Cla_AchE_s",
+    "L-Cla_lim_ins-s",
+    "L-Cla_ventral-s",
+    "L-WM_lat_Cla-s",
+    "L-WM_ven_Cla-s",
+    "R-Cla-s",
+    "R-Cla_AchE-s",
+    "R-Cla_lim_ins-s",
+    "R-WM_ven_Cla-s",
+    "R-cla-s",
+    "l-Cla-s"
+  ],
+  "signed_cell_area_counts": {
+    "-139": 149339,
+    "0": 1710,
+    "139": 40429
+  },
+  "region_counts": {
+    "L-Cla-s": 40425,
+    "L-Cla_AchE-s": 72,
+    "L-Cla_AchE_s": 119,
+    "L-Cla_lim_ins-s": 229,
+    "L-Cla_ventral-s": 121,
+    "L-WM_lat_Cla-s": 16,
+    "L-WM_ven_Cla-s": 773,
+    "R-Cla-s": 149339,
+    "R-Cla_AchE-s": 3,
+    "R-Cla_lim_ins-s": 5,
+    "R-WM_ven_Cla-s": 74,
+    "R-cla-s": 298,
+    "l-Cla-s": 4
+  },
+  "official_zone_assignment_available": false,
+  "interpretation": "Observed retrograde-labelled cell records, not absolute connection weights or unique neurons. Zero indicates no records in this export only. No data imputation, region merging, or four-zone identification."
+}

@@ -1,0 +1,32 @@
+{
+  "design": {
+    "task": "synthetic",
+    "epochs": 25,
+    "batch": 256,
+    "width": 96,
+    "hashes": {
+      "matrix": "bcc223c940a768d69a70724f43642b23464420e2bde4c0a64305215491ed3814",
+      "train_metadata": "48c948b7a02c0f972436d6aff8a98f44361738b9efac894995069cfe4cdca20f",
+      "train_features": "cbd4de7466909198d7c9f29c94965bec1cff5d0aba808d76d677dbd17ee31cd7",
+      "val_metadata": "f0d38c97e336f84881e3b797a748663c9741ffcb48c7018249e7566c695575f0",
+      "val_features": "e91d784ac34252ffd308ff1d0814872bc62f0b940fd202fec5610e1b1ed91a3d",
+      "calibration_metadata": "78c94d4a735762fe09da4f0ac25818558308e9e3a42ded71a3333704fdef864b",
+      "calibration_features": "cdcdab0b87e64b0673c39026548c5865d7eda98bab215557596d6fb8a0270c76",
+      "test_metadata": "6054352509c44c7aa57f8a16107a9884d0be88d2f3018f24249909b94078c233",
+      "test_features": "17333f99a9183ec855de0c265f377be5c296b7dcb5da518908426e907eefbf41",
+      "ood_metadata": "d42bee1ded4ac05c2c9dee655675a3f9e70fa3d1329618fc47ab2b00e4c51857",
+      "ood_features": "803070beaea0247303dea160752930e9892ae435c2bd0578605f4ced1c64dd4a",
+      "counterfactual_metadata": "8598dfdba9b2b8919e5f7a980a03641da149c1198849f6e61670e18406f23949",
+      "counterfactual_features": "b0f3e70d1e5e7056134d5aad5893ed17771a2e605cf04993b1ffe0c9c74247db"
+    },
+    "code": {
+      "train.py": "97184b755cce63c7c3fb7d5c2385997fbd0ec283191c4af3dc178f4ba5d0ba5e",
+      "model.py": "e584b855f7334e8784986e509f5bffd6e7c4b5144385c740b692fa24a05c2ce4",
+      "evaluate.py": "68baead64e8c631296feca004901c2b3c086c42e0ad529c22be3f370c1664f16"
+    }
+  },
+  "device": "cuda",
+  "torch": "2.14.1+cu130",
+  "python": "3.13.18",
+  "gpu": "Tesla T4"
+}

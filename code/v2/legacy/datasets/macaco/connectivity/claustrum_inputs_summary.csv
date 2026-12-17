@@ -1,0 +1,7 @@
+injection_id,sample_id,hemisphere,tracer,injection_area,central_slice,total_labeled_cells_all_tracers,claustrum_labeled_cells
+C114-Claustrum-CTB555,C114,R,CTB555,Claustrum,155,0,0
+C096-Claustrum-CTB555,C096,L,CTB555,Claustrum,159,431914,96288
+C077-Claustrum-FB,C077,R,FB,Claustrum,161,228352,151542
+C075-Claustrum-FB,C075,L,FB,Claustrum,221,77518,77518
+C119-Claustrum-FB,C119,R,FB,Claustrum,223,0,0
+C080-Claustrum-FB,C080,R,FB,Claustrum,193,198179,171483

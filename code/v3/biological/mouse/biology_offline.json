@@ -1,0 +1,40 @@
+{
+  "species": "Mus musculus; archived filename incorrectly labels it human",
+  "shape": [
+    185,
+    838
+  ],
+  "bootstrap": 100,
+  "seed": 42,
+  "results": {
+    "raw_uncentered": {
+      "share": 0.5829835314611719,
+      "bootstrap_percentile": [
+        0.5506195499253856,
+        0.654564330686236
+      ]
+    },
+    "raw_centered": {
+      "share": 0.4962123634845064,
+      "bootstrap_percentile": [
+        0.4634715518098491,
+        0.5846825199543518
+      ]
+    },
+    "log1p_uncentered": {
+      "share": 0.6011725775774753,
+      "bootstrap_percentile": [
+        0.5850875551568967,
+        0.662645119141164
+      ]
+    },
+    "log1p_centered": {
+      "share": 0.5047354232460172,
+      "bootstrap_percentile": [
+        0.47791271608063735,
+        0.5877818045460058
+      ]
+    }
+  },
+  "caution": "Row resampling assumes exchangeable injection experiments; descriptive sensitivity, not animal-level population inference. Nested targets remain."
+}

@@ -1,0 +1,14 @@
+{
+  "split": "ood",
+  "model": "atlas_adaptive",
+  "control": "uniform_adaptive",
+  "groups": 2400,
+  "seeds": 5,
+  "replicates": 300,
+  "mean_paired_auc_difference": 0.0004787499999999945,
+  "cluster_bootstrap_ci95": [
+    -0.0001370176563670322,
+    0.0011069324729576263
+  ],
+  "interpretation": "Conditional on fitted seeds; group resampling accounts for within-theory dependence; not a training-population CI."
+}

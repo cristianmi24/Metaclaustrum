@@ -1,0 +1,114 @@
+no,project,species,sample_id,age,gender,date_of_birth,slice_count,interval
+1.0,NTP,cynomolgus monkey,C001,12,F,2006.0,507.0,120um
+2.0,NTP,cynomolgus monkey,C002,12,F,2006.0,515.0,120um
+3.0,NTP,cynomolgus monkey,C003,12,F,2006.0,515.0,120um
+4.0,NTP,cynomolgus monkey,C004,12,F,2006.0,499.0,120um
+5.0,NTP,cynomolgus monkey,C005,9,F,2009.0,491.0,120um
+6.0,NTP,cynomolgus monkey,C006,7,F,2011.0,489.0,120um
+7.0,NTP,cynomolgus monkey,C007,10,F,2008.0,505.0,120um
+8.0,NTP,cynomolgus monkey,C008,8,F,2010.0,497.0,120um
+9.0,NTP,cynomolgus monkey,C009,10,F,2008.0,487.0,120um
+10.0,NTP,cynomolgus monkey,C010,9,F,2009.0,499.0,120um
+11.0,NTP,cynomolgus monkey,C011,8,F,2010.0,455.0,120um
+12.0,NTP,cynomolgus monkey,C012,14,F,2005.0,449.0,120um
+13.0,NTP,cynomolgus monkey,C013,12,M,2007.0,495.0,120um
+14.0,NTP,cynomolgus monkey,C014,13,F,2005.0,,120um
+15.0,NTP,cynomolgus monkey,C015,10,F,20090301.0,493.0,120um
+16.0,NTP,cynomolgus monkey,C016,14,F,20050301.0,473.0,120um
+17.0,NTP,cynomolgus monkey,C017,9,F,20100423.0,,120um
+18.0,NTP,cynomolgus monkey,C018,9,F,20100701.0,481.0,120um
+19.0,NTP,cynomolgus monkey,C019,9,F,20101113.0,479.0,120um
+20.0,NTP,cynomolgus monkey,C020,9,F,20100407.0,481.0,120um
+21.0,NTP,cynomolgus monkey,C021,15,F,20040413.0,461.0,120um
+22.0,NTP,cynomolgus monkey,C022,14,F,20050801.0,,120um
+23.0,NTP,cynomolgus monkey,C023,9,F,20100913.0,485.0,120um
+24.0,NTP,cynomolgus monkey,C024,8,F,20110718.0,429.0,120um
+25.0,NTP,cynomolgus monkey,C025,10,F,20090601.0,489.0,120um
+26.0,NTP,cynomolgus monkey,C026,8,F,20110113.0,471.0,120um
+27.0,NTP,cynomolgus monkey,C027,10,F,20090815.0,485.0,120um
+28.0,NTP,cynomolgus monkey,C028,10,F,20090827.0,513.0,120um
+29.0,NTP,cynomolgus monkey,C029,9,F,20100517.0,495.0,120um
+30.0,NTP,cynomolgus monkey,C030,9,F,20100326.0,519.0,120um
+31.0,NTP,cynomolgus monkey,C031,13,F,20060820.0,505.0,120um
+32.0,NTP,cynomolgus monkey,C032,10,F,20100323.0,473.0,120um
+33.0,NTP,cynomolgus monkey,C033,10,F,20101104.0,,120um
+34.0,NTP,cynomolgus monkey,C034,10,F,20100204.0,539.0,120um
+35.0,NTP,cynomolgus monkey,C035,14,F,20060801.0,489.0,120um
+36.0,NTP,cynomolgus monkey,C036,14,F,20060501.0,495.0,120um
+37.0,NTP,cynomolgus monkey,C037,10,F,20100106.0,493.0,120um
+38.0,NTP,cynomolgus monkey,C038,14,F,20061201.0,503.0,120um
+39.0,NTP,cynomolgus monkey,C039,14,F,20060109.0,507.0,120um
+40.0,NTP,cynomolgus monkey,C040,10,F,20101019.0,517.0,120um
+41.0,NTP,cynomolgus monkey,C041,11,F,20090128.0,515.0,120um
+42.0,NTP,cynomolgus monkey,C042,10,F,20100501.0,495.0,120um
+43.0,NTP,cynomolgus monkey,C043,9,F,20111116.0,521.0,120um
+44.0,NTP,cynomolgus monkey,C044,11,F,20090801.0,519.0,120um
+45.0,NTP,cynomolgus monkey,C045,13,F,20070301.0,501.0,120um
+46.0,NTP,cynomolgus monkey,C046,12,F,20080201.0,513.0,120um
+47.0,NTP,cynomolgus monkey,C047,,F,20070501.0,,120um
+48.0,NTP,cynomolgus monkey,C048,9,F,20110213.0,513.0,120um
+49.0,NTP,cynomolgus monkey,C049,11,F,20090906.0,511.0,120um
+50.0,NTP,cynomolgus monkey,C050,12,F,20081201.0,513.0,120um
+51.0,NTP,cynomolgus monkey,C051,10,F,20100424.0,523.0,120um
+52.0,NTP,cynomolgus monkey,C052,10,F,20100904.0,513.0,120um
+53.0,NTP,cynomolgus monkey,C053,9,F,20110113.0,523.0,120um
+54.0,NTP,cynomolgus monkey,C054,11,F,20091101.0,469.0,120um
+55.0,NTP,cynomolgus monkey,C055,12,F,20081101.0,481.0,120um
+56.0,NTP,cynomolgus monkey,C056,10,F,20100803.0,489.0,120um
+57.0,NTP,cynomolgus monkey,C057,10,F,20100914.0,485.0,120um
+58.0,NTP,cynomolgus monkey,C058,10,F,20100919.0,485.0,120um
+59.0,NTP,cynomolgus monkey,C059,10,F,20100213.0,487.0,120um
+60.0,NTP,cynomolgus monkey,C060,7,M,20130719.0,527.0,120um
+61.0,NTP,cynomolgus monkey,C061,7,M,20130719.0,519.0,120um
+62.0,NTP,cynomolgus monkey,C062,14,F,20060401.0,503.0,120um
+63.0,NTP,cynomolgus monkey,C063,,,,457.0,120um
+64.0,NTP,cynomolgus monkey,C064,10,F,20100125.0,511.0,120um
+65.0,NTP,cynomolgus monkey,C065,11,M,200908.0,549.0,120um
+66.0,NTP,cynomolgus monkey,C066,17,F,20040801.0,431.0,120um
+67.0,NTP,cynomolgus monkey,C067,14,F,20060524.0,497.0,120um
+68.0,NTP,cynomolgus monkey,C068,12,F,20090201.0,497.0,120um
+69.0,NTP,cynomolgus monkey,C069,12,F,20090801.0,471.0,120um
+70.0,NTP,cynomolgus monkey,C070,11,F,20101101.0,469.0,120um
+71.0,NTP,cynomolgus monkey,C071,16,F,20050203.0,519.0,120um
+72.0,NTP,cynomolgus monkey,C072,11,F,20100524.0,499.0,120um
+73.0,NTP,cynomolgus monkey,C073,11,F,20101001.0,499.0,120um
+74.0,NTP,cynomolgus monkey,C074,10,F,2011.0,507.0,120um
+75.0,NTP,cynomolgus monkey,C075,10,F,2011.0,443.0,120um
+76.0,NTP,cynomolgus monkey,C076,15,F,2006.0,487.0,120um
+77.0,NTP,cynomolgus monkey,C077,11,F,2010.0,497.0,120um
+78.0,NTP,cynomolgus monkey,C078,11,F,2010.0,469.0,120um
+79.0,NTP,cynomolgus monkey,C079,17,F,2004.0,451.0,120um
+80.0,NTP,cynomolgus monkey,C080,12,F,20090401.0,501.0,120um
+81.0,NTP,cynomolgus monkey,C081,12,F,20090601.0,483.0,120um
+82.0,NTP,cynomolgus monkey,C082,11,F,20100929.0,503.0,120um
+83.0,NTP,cynomolgus monkey,C083,11,F,20100207.0,521.0,120um
+84.0,NTP,cynomolgus monkey,C084,6,F,20150312.0,715.0,120um
+85.0,NTP,cynomolgus monkey,C085,12,F,20100215.0,443.0,120um
+86.0,NTP,cynomolgus monkey,C086,9,F,20130102.0,621.0,120um
+87.0,NTP,cynomolgus monkey,C087,7,F,20150405.0,497.0,120um
+88.0,NTP,cynomolgus monkey,C088,11,F,20111023.0,489.0,120um
+89.0,NTP,cynomolgus monkey,C089,16,F,20061208.0,509.0,120um
+90.0,NTP,cynomolgus monkey,C090,17,F,20051102.0,457.0,120um
+91.0,NTP,cynomolgus monkey,C091,13,F,20090119.0,575.0,120um
+92.0,NTP,cynomolgus monkey,C092,,,,,120um
+93.0,NTP,cynomolgus monkey,C093,18,F,20040128.0,489.0,120um
+94.0,NTP,cynomolgus monkey,C094,16,F,20061001.0,507.0,120um
+95.0,NTP,cynomolgus monkey,C095,14,F,20080601.0,497.0,120um
+96.0,NTP,cynomolgus monkey,C096,,,,555.0,120um
+97.0,NTP,cynomolgus monkey,C097,,,,470.0,120um
+98.0,NTP,cynomolgus monkey,C098,17,F,20051001.0,521.0,120um
+99.0,NTP,cynomolgus monkey,C099,12,F,20100618.0,555.0,120um
+100.0,NTP,cynomolgus monkey,C100,12,F,20100319.0,523.0,120um
+101.0,NTP,cynomolgus monkey,C101,12,F,20100316.0,515.0,120um
+102.0,,,C102,,,,537.0,120um
+103.0,,,C103,,,,543.0,120um
+104.0,NTP,cynomolgus monkey,C104,13,F,20100719.0,517.0,120um
+105.0,NTP,cynomolgus monkey,C105,12,F,20110317.0,525.0,120um
+,,,C1361,13,M,1997.0,299.0,120um
+,,,C1401,14,M,1997.0,380.0,120um
+,,,C1612,12,M,2005.0,399.0,120um
+,,,C1522,11,M,2005.0,299.0,120um
+,,,C1331,11,M,1998.0,259.0,120um
+,,,C1482,13,M,2002.0,370.0,120um
+,,,C2891,4 month,M,2003.0,319.0,120um
+,,,C1612,12,M,2005.0,399.0,120um

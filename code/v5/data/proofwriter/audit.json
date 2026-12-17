@@ -1,0 +1,79 @@
+{
+  "train": {
+    "theories": 1600,
+    "questions": 33520,
+    "labels": {
+      "-1": 14320,
+      "1": 9600,
+      "0": 9600
+    },
+    "overlapping_theories_excluded": 0
+  },
+  "dev": {
+    "theories": 482,
+    "questions": 10190,
+    "labels": {
+      "-1": 4406,
+      "1": 2892,
+      "0": 2892
+    },
+    "overlapping_theories_excluded": 0
+  },
+  "test": {
+    "theories": 948,
+    "questions": 20030,
+    "labels": {
+      "-1": 8654,
+      "1": 5688,
+      "0": 5688
+    },
+    "overlapping_theories_excluded": 0
+  },
+  "train_used": {
+    "rows": 33520,
+    "groups": 1600,
+    "labels": {
+      "-1": 14320,
+      "1": 9600,
+      "0": 9600
+    }
+  },
+  "val_used": {
+    "rows": 3496,
+    "groups": 166,
+    "labels": {
+      "-1": 1504,
+      "1": 996,
+      "0": 996
+    }
+  },
+  "reference_used": {
+    "rows": 3242,
+    "groups": 155,
+    "labels": {
+      "-1": 1382,
+      "1": 930,
+      "0": 930
+    }
+  },
+  "calibration_used": {
+    "rows": 3452,
+    "groups": 161,
+    "labels": {
+      "-1": 1520,
+      "1": 966,
+      "0": 966
+    }
+  },
+  "test_used": {
+    "rows": 20030,
+    "groups": 948,
+    "labels": {
+      "-1": 8654,
+      "1": 5688,
+      "0": 5688
+    }
+  },
+  "source": "https://aristo-data-public.s3.amazonaws.com/proofwriter/proofwriter-dataset-V2020.12.3.zip",
+  "archive_sha256": "bbc5694901e8306d0bd659aa1ad53ccfd02c201864f4b320ffa3777827d1fc26"
+}

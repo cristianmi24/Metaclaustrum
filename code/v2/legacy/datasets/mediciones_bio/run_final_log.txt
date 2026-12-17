@@ -1,0 +1,72 @@
+==============================================================================
+CLAIM 1: SVD del tensor de conectividad claustral (Allen Mouse Brain Connectivity Atlas)
+==============================================================================
+[1.1] Obteniendo experimentos del producto ConnProj ...
+      2331 SectionDataSets ConnProj (failed=false)
+[1.2] Unionizes en CLA (id 583) para todos los productos ...
+      19427 unionizes totales en CLA
+      285 experimentos ConnProj con proyeccion al CLA
+[1.3] Determinando area de inyeccion (unionizes is_injection=true) ...
+      185 de 285 tienen inyeccion cortical
+[1.4] Descargando unionizes destino (is_injection=false, hemisphere=3) ...
+      155400 unionizes descargados
+      838 estructuras destino (columnas)
+      SVD [experimentos x estructuras, projection_density]: varianza acumulada PC1-PC3 = 58.30%
+      SVD [experimentos x estructuras, projection_density, log1p]: varianza acumulada PC1-PC3 = 60.12%
+      SVD [experimentos x estructuras, normalized_projection_volume]: varianza acumulada PC1-PC3 = 96.50%
+      SVD [areas_inyectadas x estructuras, projection_density]: varianza acumulada PC1-PC3 = 78.58%
+      SVD [areas_inyectadas x estructuras, normalized_projection_volume]: varianza acumulada PC1-PC3 = 97.99%
+      Matriz guardada en matriz_conectoma.json
+==============================================================================
+CLAIM 2: Expresion de Gnao1/Oprk1/Gria1 en CLA vs corteza insular (AI) vs estriado (STR)
+==============================================================================
+
+[Gnao1] (gene id 14457)
+  data sets ABA (producto Mouse): [506, 507, 508, 72081553]
+  CLA: energy media = 11.737523333333334, n=3
+  AI: energy media = 11.006086666666667, n=3
+  STR: energy media = 7.892263333333333, n=3
+  fold CLA/AI = 1.0664574692912347, fold CLA/STR = 1.4872189177671467
+
+[Oprk1] (gene id 18154)
+  data sets ABA (producto Mouse): [69258238, 80517217, 100145378]
+  CLA: energy media = 1.931889, n=2
+  AI: energy media = 2.202825, n=2
+  STR: energy media = 0.567682, n=2
+  fold CLA/AI = 0.8770052092199789, fold CLA/STR = 3.403118295101835
+
+[Gria1] (gene id 14575)
+  data sets ABA (producto Mouse): [524, 526, 79591719, 81790722]
+  CLA: energy media = 20.98925, n=2
+  AI: energy media = 19.8413, n=2
+  STR: energy media = 19.4555, n=2
+  fold CLA/AI = 1.0578565920579799, fold CLA/STR = 1.07883374881139
+
+------------------------------------------------------------------------------
+CLAIM 2 via (b): grids de expresion + anotacion CCF 2017, t-test voxel-wise
+------------------------------------------------------------------------------
+  anotacion CCF 100 um: 132x80x114 voxels
+
+[Gnao1]
+  sds 506: descargando grid de energia (200 um) ...
+   {"sds": 506, "n_vox_CLA": 59, "n_vox_insular": 758, "n_vox_striatum": 2758, "mean_CLA": 0.54703, "mean_insular": 1.1041, "welch_CLA_vs_insular": {"t": -4.303902471726858, "p": 4.398978025013465e-05}, "mean_striatum": 0.92605, "welch_CLA_vs_striatum": {"t": -3.1783230439098245, "p": 0.0023018398557914255}}
+  sds 507: reference_space 10 != 9, omitido (sin alineacion CCF)
+  sds 508: reference_space 10 != 9, omitido (sin alineacion CCF)
+  sds 72081553: descargando grid de energia (200 um) ...
+   {"sds": 72081553, "n_vox_CLA": 53, "n_vox_insular": 756, "n_vox_striatum": 2746, "mean_CLA": 11.88501, "mean_insular": 12.8988, "welch_CLA_vs_insular": {"t": -0.7713439780569962, "p": 0.4434605128431759}, "mean_striatum": 14.89629, "welch_CLA_vs_striatum": {"t": -2.3674995161667494, "p": 0.021528037538708418}}
+
+[Oprk1]
+  sds 69258238: reference_space 10 != 9, omitido (sin alineacion CCF)
+  sds 80517217: descargando grid de energia (200 um) ...
+   {"sds": 80517217, "n_vox_CLA": 49, "n_vox_insular": 692, "n_vox_striatum": 2454, "mean_CLA": 0.15881, "mean_insular": 0.08796, "welch_CLA_vs_insular": {"t": 1.17539904760789, "p": 0.24500582289907985}, "mean_striatum": 0.09833, "welch_CLA_vs_striatum": {"t": 1.0262253959410417, "p": 0.309801637987994}}
+  sds 100145378: reference_space 10 != 9, omitido (sin alineacion CCF)
+
+[Gria1]
+  sds 524: descargando grid de energia (200 um) ...
+  ERROR en sds 524: HTTPError('404 Client Error: Not Found for url: http://api.brain-map.org/grid_data/download/524?image_type=expression&resolution=1')
+  sds 526: reference_space 10 != 9, omitido (sin alineacion CCF)
+  sds 79591719: descargando grid de energia (200 um) ...
+   {"sds": 79591719, "n_vox_CLA": 51, "n_vox_insular": 745, "n_vox_striatum": 2761, "mean_CLA": 8.67025, "mean_insular": 9.2976, "welch_CLA_vs_insular": {"t": -0.4654173731242922, "p": 0.6433896193247992}, "mean_striatum": 10.82415, "welch_CLA_vs_striatum": {"t": -1.640176520455929, "p": 0.10702231934401119}}
+  sds 81790722: reference_space 10 != 9, omitido (sin alineacion CCF)
+
+Resultados guardados en C:\Users\Cristian\Documents\Desarrollo\Metaclaustrum-main\replication\biological\RESULTADOS_datos.json

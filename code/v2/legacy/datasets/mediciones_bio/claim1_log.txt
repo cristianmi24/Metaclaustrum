@@ -1,0 +1,21 @@
+==============================================================================
+CLAIM 1: SVD del tensor de conectividad claustral (Allen Mouse Brain Connectivity Atlas)
+==============================================================================
+[1.1] Obteniendo experimentos del producto ConnProj ...
+      2331 SectionDataSets ConnProj (failed=false)
+[1.2] Unionizes en CLA (id 583) para todos los productos ...
+      19427 unionizes totales en CLA
+      285 experimentos ConnProj con proyeccion al CLA
+[1.3] Determinando area de inyeccion (unionizes is_injection=true) ...
+      185 de 285 tienen inyeccion cortical
+[1.4] Descargando unionizes destino (is_injection=false, hemisphere=3) ...
+      155400 unionizes descargados
+      838 estructuras destino (columnas)
+      SVD [experimentos x estructuras, projection_density]: varianza acumulada PC1-PC3 = 58.30%
+      SVD [experimentos x estructuras, projection_density, log1p]: varianza acumulada PC1-PC3 = 60.12%
+      SVD [experimentos x estructuras, normalized_projection_volume]: varianza acumulada PC1-PC3 = 96.50%
+      SVD [areas_inyectadas x estructuras, projection_density]: varianza acumulada PC1-PC3 = 78.58%
+      SVD [areas_inyectadas x estructuras, normalized_projection_volume]: varianza acumulada PC1-PC3 = 97.99%
+      Matriz guardada en matriz_conectoma.json
+
+Resultados guardados en C:\Users\Cristian\Documents\Desarrollo\Metaclaustrum-main\replication\biological\RESULTADOS_datos.json

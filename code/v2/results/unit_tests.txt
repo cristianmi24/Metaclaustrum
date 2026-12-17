@@ -1,0 +1,10 @@
+test_brake_and_routes (test_v2.TestV2.test_brake_and_routes) ... ok
+test_gate_can_halt (test_v2.TestV2.test_gate_can_halt) ... ok
+test_gradients_and_prior (test_v2.TestV2.test_gradients_and_prior) ... ok
+test_local_gradient_exact (test_v2.TestV2.test_local_gradient_exact) ... ok
+test_split_and_oracle (test_v2.TestV2.test_split_and_oracle) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.661s
+
+OK

@@ -1,0 +1,26 @@
+==============================================================================
+CLAIM 2: Expresion de Gnao1/Oprk1/Gria1 en CLA vs corteza insular (AI) vs estriado (STR)
+==============================================================================
+
+[Gnao1] (gene id 14457)
+  data sets ABA (producto Mouse): [506, 507, 508, 72081553]
+  CLA: energy media = 11.737523333333334, n=3
+  AI: energy media = 11.006086666666667, n=3
+  STR: energy media = 7.892263333333333, n=3
+  fold CLA/AI = 1.0664574692912347, fold CLA/STR = 1.4872189177671467
+
+[Oprk1] (gene id 18154)
+  data sets ABA (producto Mouse): [69258238, 80517217, 100145378]
+  CLA: energy media = 1.931889, n=2
+  AI: energy media = 2.202825, n=2
+  STR: energy media = 0.567682, n=2
+  fold CLA/AI = 0.8770052092199789, fold CLA/STR = 3.403118295101835
+
+[Gria1] (gene id 14575)
+  data sets ABA (producto Mouse): [524, 526, 79591719, 81790722]
+  CLA: energy media = 20.98925, n=2
+  AI: energy media = 19.8413, n=2
+  STR: energy media = 19.4555, n=2
+  fold CLA/AI = 1.0578565920579799, fold CLA/STR = 1.07883374881139
+
+Resultados guardados en C:\Users\Cristian\Documents\Desarrollo\Metaclaustrum-main\replication\biological\RESULTADOS_datos.json

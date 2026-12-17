@@ -1,0 +1,8 @@
+{
+  "model": "microsoft/deberta-v3-small",
+  "revision": "a36c739020e01763fe789b4b85e2df55d6180012",
+  "max_length": 384,
+  "source_sha256": "84fbdb948df10a2373c86b3d07d2f3ed50dd14bc6ce7979784897814914cf274",
+  "rows": 3452,
+  "dtype": "float16"
+}

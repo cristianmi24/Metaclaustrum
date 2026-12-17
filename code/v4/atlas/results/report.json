@@ -1,0 +1,30 @@
+{
+  "primary_doi": "10.1016/j.cell.2025.02.037",
+  "source_url": "https://ars.els-cdn.com/content/image/1-s2.0-S0092867425002739-mmc6.xlsx",
+  "sha256": "a3f419f33c6e46101b325e8fe4ec5c1ea5695b928da38f43b63fe092dd4b37be",
+  "official_psz_rows": 4,
+  "official_glutamatergic_columns": 22,
+  "published_iou_shape": [
+    156,
+    156
+  ],
+  "cluster_counts": {
+    "PSZ4_like": 55,
+    "PSZ1_like": 49,
+    "PSZ2_like": 39,
+    "PSZ3_like": 13
+  },
+  "unique_monkeys": 83,
+  "anchors": {
+    "PSZ1_like": "9/46d(21)",
+    "PSZ2_like": "V1c(68)",
+    "PSZ3_like": "ENTO(101)",
+    "PSZ4_like": "F1(117)"
+  },
+  "sensitivity_ari": {
+    "average_1-IoU": 0.8839368025274358,
+    "complete_profile": 0.911633281972265,
+    "ward_profile": 0.9538263995891114
+  },
+  "caution": "Original official molecular values; cluster assignment reconstructed using default average Euclidean profiles and anchored by article target examples. Not official pointwise zone masks; labels are heuristic, membership may differ from original. Mean IoU is spatial overlap, not synaptic connectivity. Matrix for exploratory mixing only."
+}

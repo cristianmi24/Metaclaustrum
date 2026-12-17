@@ -1,0 +1,827 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{graphicx}
+\usepackage{caption}
+\captionsetup{labelformat=empty,font=small}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Separating learned uncertainty detection from claustrum-inspired routing in selective reasoning},
+  pdfauthor={Manuel Caro; Ana Otalvaro},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Separating learned uncertainty detection from claustrum-inspired
+routing in selective reasoning}
+\author{Manuel Caro \and Ana Otalvaro}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Abstract}\label{abstract}
+
+Biologically inspired metacognition requires distinguishing failure
+detection from the benefit of a proposed regulatory circuit. We tested
+claustrum-inspired routing across predictive-coding and relational
+reasoning models using exact Boolean benchmarks, a macaque atlas-derived
+spatial-overlap prior and ProofWriter. Scaling an answer-only predictive
+hierarchy improved answer accuracy but left recurrent failure detection
+below chance. Calibrating residuals improved detection without requiring
+feedback. With explicit uncertainty supervision, a relational model
+achieved area under the receiver operating characteristic curve (AUROC)
+of 0.9982 on longer Boolean theories and 0.9911 for contradiction
+classification. Yet the atlas-adaptive advantage over uniform-adaptive
+routing was 0.00048 (cluster-bootstrap 95\% interval −0.00014 to
+0.00111). On ProofWriter, atlas-adaptive routing achieved AUROC 0.6023
+versus 0.6032 for uniform routing and 0.8148 for fine-tuned DeBERTa.
+These results support learned uncertainty discrimination while
+challenging the specificity of this anatomical routing hypothesis.
+
+A reasoning system must sometimes decide that its evidence cannot
+support an answer. Selective prediction makes this requirement
+measurable through the trade-off between the frequency of answers and
+their reliability {[}1{]}. But low confidence is not a logical
+diagnosis. A system can be confidently wrong, uncertain about a uniquely
+answerable problem, unable to determine a queried variable from
+incomplete evidence, or faced with inconsistent premises. A model that
+reliably distinguishes these cases may be a useful component of
+metacognitive control, without thereby exhibiting self-awareness or
+general-purpose metacognition. The scientific challenge is to separate
+evidence for such discrimination from evidence that a particular
+regulatory architecture causes it.
+
+Predictive coding motivates models in which mismatches between
+hierarchical predictions and representations drive inference {[}2{]}.
+The claustrum is a thin, extensively connected telencephalic structure
+implicated in coordinated cortical activity and cognitive control.
+Experimental work in rodents identifies claustral modulation of
+prefrontal activity and contributions to demanding action selection
+{[}3--5{]}. However, neither these observations nor the anatomical
+position of the claustrum establish a unitary detector of reasoning
+failure. A macaque study combining transcriptomic and projection mapping
+identified molecularly heterogeneous cell types and spatially organized
+projection-selective zones {[}6{]}. This suggests a useful architectural
+question: might a distributed controller benefit from a structured
+communication prior rather than uniform or independently learned
+routing?
+
+We investigate that question using Metaclaustrum, a series of
+computational models motivated by corticoclaustral regulation (Fig. 1).
+In earlier experiments, the controller observed prediction errors and
+altered inferential precision without training on unanswerable cases.
+Here we distinguish that stringent endogenous-monitoring hypothesis from
+a separate, supervised relational model that learns ambiguity and
+contradiction explicitly. We use finite Boolean theories with
+oracle-defined semantics to make failure detection falsifiable, and an
+independently authored natural-language reasoning benchmark, ProofWriter
+{[}7{]}, to test the limits of transfer. Anatomical measurements are
+analyzed independently of performance; an overlap-derived prior provides
+an exploratory spatial constraint, not a reconstruction of a synaptic
+connectome. Its specificity is tested against capacity-matched uniform
+and permuted adaptive routing and against removal of inter-slot
+communication. This design asks not simply whether a neuroinspired
+classifier works, but whether the particular anatomical prior is
+necessary for its observed benefit.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/Fig1_concept.pdf}
+\caption{\textbf{Fig. 1 \textbar{} From anatomical motivation to a
+falsifiable computational test.} \textbf{a,} Schematic claustrum and
+overlap-derived prior; the drawing is illustrative, not a registered
+anatomical section. \textbf{b,} Unique, ambiguous and contradictory
+Boolean evidence for query x. \textbf{c,} Four computational evidence
+summaries exchange gated messages before classification; routing is
+manipulated without changing encoder or readout. \textbf{d,} Independent
+benchmark types and matched controls distinguish learned failure
+detection from a topology-specific effect. IID, identically distributed;
+flip, single-constraint counterfactual.}
+\end{figure}
+
+\section{Results}\label{results}
+
+\subsection{Endogenous monitoring and answer competence
+dissociate}\label{endogenous-monitoring-and-answer-competence-dissociate}
+
+The initial implementation audit identified an overwritten
+classification loss, supervision on randomized displayed answer indices
+with insufficient input information, detached inference states and an
+ineffective normalized stopping statistic. We therefore excluded its
+performance estimates from valid mechanistic comparisons. A corrected
+six-variable benchmark separated the semantic answer from the
+presentation order and used an exact solver exclusively for labels. In
+an initial three-seed experiment, the local four-channel recurrent
+monitor achieved failure-detection AUROC 0.580 (s.d. 0.039); pooling or
+reversing the channels yielded similar performance. Increasing training
+volume and width subsequently enabled a more stringent test of a
+competent answer predictor.
+
+Across five seeds at each of two widths, answerable accuracy of the
+width-256 hierarchy reached 89.0\%. Confidence alone achieved AUROC
+0.732, whereas the four-channel recurrent residual monitor achieved
+0.435 despite retaining 88.9\% answerable accuracy (Fig. 2a). Structural
+shift and added Gaussian noise further limited the monitor (AUROC 0.452
+and 0.424, respectively). Local and pooled variants changed only one of
+10,000 response/deferral decisions at width 256. Accurate answering
+therefore did not imply an effective endogenous monitor.
+
+We replaced the recurrent score with an equal-weight fusion of empirical
+confidence ranks and two-sided residual-deviation ranks estimated from
+clean reference examples. On new canonically disjoint tests, local
+fusion reached AUROC 0.755 versus 0.733 for confidence (paired mean
+difference 0.0222, descriptive 95\% t interval 0.0091--0.0352; five
+seeds). Deferral on unanswerable examples rose from 13.0\% to 29.3\%,
+with approximately 5\% false deferral. Feedback-off fusion also achieved
+AUROC 0.755. The gain arose chiefly from ambiguity discrimination;
+contradiction-versus-answerability AUROC was 0.615 for local fusion and
+0.635 for confidence. Subsequent dose-matched replay at width 256
+confirmed that removing feedback or replacing it with uniform
+suppression did not impair discrimination: local, off and uniform AUROC
+were 0.7590, 0.7597 and 0.7592. The paired local-minus-off interval
+spanned zero (−0.00546 to 0.00410). These results suggest that residual
+scoring can improve clean-only monitoring without establishing a benefit
+of spatial control.
+
+\subsection{Anatomical evidence motivates an overlap prior but not a
+synaptic
+mapping}\label{anatomical-evidence-motivates-an-overlap-prior-but-not-a-synaptic-mapping}
+
+We audited the archived mouse projection-density matrix and the macaque
+tracing and transcriptomic exports {[}6,8--10{]}. In the mouse matrix
+(185 injections by 838 targets), the first three squared singular
+components accounted for 58.3\% of uncentred magnitude but 49.6\% after
+centring. Thus a low-dimensional summary is measurement-dependent and
+cannot identify a fixed metacognitive latent dimension. Expression
+measurements likewise do not identify receptor kinetics or computational
+thresholds.
+
+In the macaque export, we parsed 191,478 retrograde-labelled cell
+records with explicit injection and region identifiers. Of 99 observed
+injection identifiers, 97 matched the 171-row injection metadata;
+189,896 records (99.17\%) linked successfully (Fig. 2b). The 99 × 13
+count matrix preserves raw labels, including spelling variants and
+adjacent-region labels; these are not 13 biological zones. Twenty-two
+exact duplicate signatures within slices were retained in the primary
+counts and removed in a sensitivity analysis. Records cannot be equated
+with unique neurons, anatomical connection strengths or normalized
+projection densities. The companion export contained 48 cell-type
+annotations; gene-marker associations do not measure receptor density.
+
+Published supplementary Table S6 {[}6{]} provided a 156 × 156
+distribution-zone intersection-over-union (IoU) matrix and exact
+four-zone glutamatergic composition values for 22 cell types. Clustering
+IoU profiles into four groups and provisionally labelling them from
+published target examples produced 49, 39, 13 and 55 injections in
+PSZ1-like through PSZ4-like groups. Alternative linkage choices yielded
+adjusted Rand indices of 0.884--0.954 relative to the selected
+reconstruction. We converted the group-mean overlap to a doubly
+stochastic mixing matrix (Fig. 2c). These reconstructed clusters lack
+official registered zone masks and verified injection membership;
+overlap is not directed synaptic connectivity. The artificial assignment
+is a heuristic fixed before the final runs.
+
+Earlier frozen-checkpoint replay using this prior gave width-256 AUROC
+0.7586, versus 0.7566 off and 0.7577 uniform. Atlas-minus-off difference
+was 0.00191 (descriptive 95\% t interval −0.00095 to 0.00477). Training
+a supervised controller on the frozen hierarchy yielded local AUROC
+0.7266, off 0.7255 and atlas 0.7266, with
+contradiction-versus-answerability AUROC around 0.582. These null or
+weak contrasts motivated a distinct relational architecture and a
+pre-specified comparison with equally expressive adaptive controls,
+rather than additional tuning of the clean-only controller.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/Fig2_history.pdf}
+\caption{\textbf{Fig. 2 \textbar{} Historical monitoring and anatomical
+evidence.} \textbf{a,} Width-256 mean AUROC (five seed-level runs per
+condition). Confidence and recurrent monitor use the original scaled
+test; fusion conditions use a separate fresh test, so cross-test
+differences are descriptive. Dashed line indicates chance. \textbf{b,}
+Matching of exported macaque cell records to injection metadata (n =
+191,478 records, not independent animals). \textbf{c,} Exploratory
+four-cluster mixing matrix from reconstructed IoU profiles; PSZ-like
+labels are provisional.}
+\end{figure}
+
+\subsection{Relational supervision resolves synthetic contradiction
+detection}\label{relational-supervision-resolves-synthetic-contradiction-detection}
+
+The final Metaclaustrum model encodes unary and pairwise relations in an
+eight-variable graph, pools four evidence summaries and updates them
+using gated, recurrent inter-slot messages. It predicts four labels:
+uniquely false, uniquely true, ambiguous or contradictory. The model
+learns all four labels during training, unlike the original clean-only
+architecture. Seven routing conditions share data, initialization,
+architecture and training rules; the uniform-adaptive and two
+permuted-adaptive conditions have the same active parameter capacity as
+the atlas-adaptive condition. We froze the final protocol before GPU
+execution, including two primary topology contrasts. No numerical
+equivalence to a prospectively registered experiment is implied.
+
+The benchmark includes 12,000 training theories, 2,000 validation
+theories, 2,000 calibration theories, 3,000 identically distributed
+(IID) test theories, 2,400 longer out-of-distribution (OOD) test
+theories and 3,000 paired single-constraint counterfactuals (24,400
+total). The primary independent splits are balanced by class and
+constraint count within split, with identical signed constraint sets
+excluded across partitions. Contradictions arise through jointly
+inconsistent relations without opposing duplicates on a single pair or
+variable.
+
+On IID tests, atlas-adaptive routing achieved AUROC 0.99939 (s.d.
+0.00014) for unanswerability, 99.92\% answerable accuracy, and 97.40\%
+native four-class accuracy. Contradiction one-versus-rest AUROC was
+0.9965; the corresponding unknown-score AUROC against known cases was
+0.9989. These are different metrics and neither is directly comparable
+to the clean-only benchmark in a causal sense. On longer theories,
+atlas-adaptive AUROC remained 0.99818 (s.d. 0.00151) with 96.91\%
+four-class accuracy, contradiction one-versus-rest AUROC 0.9911 and
+ambiguity one-versus-rest AUROC 0.9996. Logistic regression and
+ExtraTrees on flattened raw relations achieved OOD unanswerability AUROC
+0.6112 and 0.6903, respectively (Fig. 3). A symbolic enumerator is exact
+by construction and is not outperformed by these learned classifiers.
+
+The counterfactual test modified one relation per IID test theory,
+recomputing the semantic label. Of 3,000 pairs, 1,358 changed class.
+Atlas-adaptive routing classified both elements correctly in 95.06\% of
+all pairs and 94.23\% of class-changing pairs. When the true class
+remained unchanged, prediction stability was 96.57\%. Its counterfactual
+unanswerability AUROC was 0.99936, compared with 0.99943 for
+uniform-adaptive and 0.99954 for atlas-static routing. This tests
+sensitivity to interventions in the input, not biological causality.
+
+At the clean-calibrated threshold, IID atlas-adaptive detection deferred
+99.73\% of unanswerable and 3.99\% of answerable examples; coverage was
+48.14\%. At matched 85\% coverage, selective risk was 0.41224, near the
+theoretical lower bound of 0.41176 imposed by the 50\% unanswerability
+prevalence and the requirement to accept 85\% of examples. On longer
+theories, false deferral was 1.52\%, coverage 50.42\%, and risk at 85\%
+coverage 0.41196. Thus near-perfect ranking does not imply zero risk at
+an operating point that forces answers to unanswerable inputs. The same
+observation applies to all routing conditions.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/Fig3_synthetic.pdf}
+\caption{\textbf{Fig. 3 \textbar{} Supervised relational models
+discriminate synthetic unanswerability.} \textbf{a,} IID test (3,000
+theories). \textbf{b,} Longer OOD test (2,400 theories). Each point
+represents one of five initializations, diamonds represent the mean.
+Logistic regression is deterministic under the fixed data, so repeated
+fits overlap. The dashed vertical line indicates chance. These contrasts
+test model classes, not an anatomical mapping.}
+\end{figure}
+
+\subsection{Natural-language reasoning exposes a generalization
+limit}\label{natural-language-reasoning-exposes-a-generalization-limit}
+
+We evaluated the official ProofWriter open-world depth-five release
+using 33,520 training queries from 1,600 selected theories, disjoint
+development groups, and all 20,030 official test queries from 948
+theories {[}7{]}. Unknown labels indicate neither entailment nor
+refutation, not inconsistent evidence. The test set contains 8,654
+unknown and 11,376 known queries. This benchmark is external to our
+synthetic generator but had been examined in the earlier phase; it is a
+retrospective benchmark reuse, not a blinded replication.
+
+In the answer-only phase, clean binary TF-IDF logistic regression
+achieved unknown AUROC 0.5122, the predictive hierarchy with confidence
+0.5401 and with local residual fusion 0.5284 (five seeds for the
+hierarchy), and binary fine-tuned DeBERTa-v3-small 0.5652 (three seeds).
+Native three-class TF-IDF logistic regression trained with unknown
+labels reached unknown AUROC 0.5934. These different label budgets must
+not be conflated.
+
+In the final supervised phase, all seven routing arms consumed identical
+frozen pretrained DeBERTa representations {[}11{]} and the same
+three-class labels. Atlas-adaptive detection reached AUROC 0.60228 (s.d.
+0.00155), known accuracy 88.23\% and native three-class accuracy
+54.89\%. Uniform-adaptive routing reached 0.60325 (s.d. 0.00399), off
+0.60129 and both atlas permutations 0.6029--0.6034. Atlas-adaptive risk
+at 85\% coverage was 0.4793; uniform-adaptive risk was 0.4814. Clean
+calibration deferred only 6.64\% of unknown examples, with 4.37\% false
+deferral. Thus overall discrimination remained weak and the operational
+threshold did not reliably reject unknown queries.
+
+Fine-tuning DeBERTa on the same three-class training labels achieved
+mean AUROC 0.81482 and native accuracy 74.73\%, with mean risk at 85\%
+coverage 0.3720 (three seeds). Individual AUROC values were 0.9298,
+0.5904 and 0.9242; we retained every seed, including the poorly
+converged run whose validation loss remained near 0.734. The fine-tuned
+comparator uses more trainable parameters than the frozen-feature
+routing models; this is a competitive method comparison rather than a
+matched routing intervention. The distribution of scores and the failure
+of one seed are important qualifications to its mean (Fig. 4a).
+
+For atlas-adaptive routing, depth-stratified AUROC fell from 0.643 at
+supplied depth 0 to 0.277 at depth 5 (Fig. 4b), despite known accuracy
+remaining above 83\% in each stratum. Depth annotations for unknown
+cases do not necessarily represent a proof length, and prevalence varies
+by stratum; we therefore interpret these as descriptive subgroups rather
+than evidence of a causal failure at a specific reasoning depth. The
+contrast nonetheless illustrates why success on the bounded graph
+generator does not establish metacognition across tasks.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/Fig4_external.pdf}
+\caption{\textbf{Fig. 4 \textbar{} External benchmark performance and
+depth stratification.} \textbf{a,} Unknown-detection AUROC on 20,030
+ProofWriter test queries from 948 theories. Circles show individual
+seeds (five for frozen feature models, three for fine-tuned DeBERTa);
+diamonds show means. \textbf{b,} Atlas-adaptive mean AUROC by supplied
+depth annotation, with sample standard deviations across five seeds. The
+dashed line is chance; depths with only unknown labels are omitted.}
+\end{figure}
+
+\subsection{Matched routing controls disconfirm a specific atlas
+advantage}\label{matched-routing-controls-disconfirm-a-specific-atlas-advantage}
+
+The final primary contrast compared atlas-adaptive with uniform-adaptive
+routing. For longer synthetic theories the mean paired difference was
+0.00047875 AUROC (descriptive 95\% seed t interval −0.000856 to
+0.001814; five seeds), with a paired test-group bootstrap interval
+−0.000137 to 0.001107. For ProofWriter the difference was −0.00097086
+(seed interval −0.004387 to 0.002445; bootstrap interval −0.002191 to
+0.000209). The bootstrap resamples theories conditional on the fitted
+models. Neither comparison establishes an atlas-specific gain, and
+neither constitutes a formal equivalence test.
+
+The atlas-static condition exceeded atlas-adaptive synthetic OOD AUROC
+(0.99899 versus 0.99818). Both permuted adaptive controls approached the
+same performance, while the off condition reached 0.99714. Across all
+OOD contrasts, paired seed intervals included zero (Fig. 5a). On
+ProofWriter, disabling communication at inference in an atlas-trained
+model decreased AUROC by 0.01128 (descriptive seed interval
+0.00112--0.02145), but retraining with communication disabled yielded
+only a 0.00099 difference (interval −0.00314 to 0.00513). Replacing the
+prior with uniform adaptive routing at inference also did not establish
+a disadvantage (atlas-minus-uniform difference −0.00064). This suggests
+that a model can depend on its learned inference pathway without
+requiring the particular atlas prior. The comparison against retrained
+controls is essential to avoid attributing a generic distribution shift
+from an inference intervention to biological specificity.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1\textwidth,height=\textheight]{figures/Fig5_specificity.pdf}
+\caption{\textbf{Fig. 5 \textbar{} Paired routing contrasts do not
+establish atlas specificity.} \textbf{a,} Longer synthetic theories.
+\textbf{b,} ProofWriter. Points are atlas-adaptive minus indicated
+control mean AUROC differences multiplied by 1,000; error bars are
+descriptive paired 95\% Student t intervals (five paired seeds, four
+degrees of freedom). Blue marks the pre-specified primary contrast.
+Other contrasts are exploratory and not multiplicity adjusted. Retrained
+controls and inference-time replacements answer distinct questions.
+Vertical dashed line denotes zero.}
+\end{figure}
+
+\section{Discussion}\label{discussion}
+
+Across successive experiments, three properties became separable: answer
+competence, failure detection and the benefit of a specific regulatory
+pathway. The clean-only predictive hierarchy learned to answer many
+problems without developing an effective recurrent monitor.
+Non-parametric residual recalibration improved the detector, but
+comparable gains persisted with feedback off. A supervised relational
+model nearly solved the new finite benchmark, including contradictions
+and single-relation interventions. The effect did not transfer to the
+external text setting at the same level, and it was not attributable to
+an overlap-derived claustral routing prior.
+
+The near-ceiling synthetic performance is a substantive engineering
+result with a bounded interpretation. The graph encoder receives
+explicit symbolic relations, including unary evidence and signed XOR
+edges. Its relational message passing provides a strong inductive bias
+compared with flattened tabular classifiers. Because the final redesign
+also changes the number of variables, sampling process, representation
+and supervision, performance differences from the earlier clean-only
+controller cannot isolate the effect of any one change. In particular,
+learning a contradiction class from labelled inconsistent theories is
+not emergence of an internal semantic impasse without such supervision.
+A finite solver supplies the ground truth exactly; the model does not
+demonstrate superior logical inference to that solver.
+
+The anatomy is equally constrained. Claustral projection organization
+and heterogeneous molecular profiles provide credible motivation for
+structured regulation {[}6{]}, but the computed matrix is an
+overlap-based reconstruction, not measured synaptic coupling,
+physiological inhibition, or a mapped cortical network. The four
+evidence summaries are engineering quantities, and the order assigned to
+the reconstructed clusters is arbitrary from a neurobiological
+standpoint. Failure to obtain a specific benefit therefore disconfirms
+the tested computational instantiation, not the involvement of the
+claustrum in cognitive control. Conversely, a future positive
+computational effect would still require independent anatomical and
+physiological validation before supporting a claim about neural
+function.
+
+The text benchmark helps expose a representation and learning
+bottleneck. Frozen pooled features may discard relational details needed
+to distinguish entailment from missing evidence, whereas full
+fine-tuning can learn task-specific representations. The strong but
+variable DeBERTa comparator shows why competitive baselines and
+retention of poor seeds matter. Our seven-arm routing comparison holds
+feature extraction fixed, and although the inference-time disconnection
+altered predictions, uniform and permuted variants remained competitive.
+The observed nulls are not proof of equivalence: the seed count is
+small, the final public benchmark was reused, the bootstrap is
+conditional on the trained models and the mapping controls do not
+exhaust possible topologies.
+
+The study is limited by synthetic data-generation regularities,
+restricted graph size, a single typed family of relations, limited
+external tasks, and the absence of official registered projection-zone
+masks or in vivo perturbation recordings. No claims of biological
+consciousness, metacognitive self-awareness, clinical utility, reduced
+language-model hallucinations or energy efficiency are warranted. The
+original large theoretical architecture was not executed. The
+fixed-depth algorithms also do not establish savings from early
+stopping.
+
+A more biologically grounded test would map projection-defined neuronal
+populations to independently justified computational functions, estimate
+normalized connection measures and state-dependent effects, and evaluate
+topology under matched parameter, information and compute budgets. It
+would also preregister an unseen task, include diverse contradiction
+constructions and separate relational encoder effects from supervision
+through a factorial intervention. Our final evidence narrows the
+hypothesis: calibrated internal evidence and relational representations
+can support useful selective reasoning, but this particular
+claustrum-inspired spatial prior has no demonstrated special advantage
+over generic routing. This distinction is a necessary standard for
+neuroinspired AI.
+
+\section{Methods}\label{methods}
+
+\subsection{Historical clean-only benchmark and
+scaling}\label{historical-clean-only-benchmark-and-scaling}
+
+The original six-variable Boolean task used unary assignments and
+pairwise exclusive-or constraints represented by a 48-dimensional
+vector: 42 possible constraints and six query indicators. Exact
+enumeration over 64 Boolean assignments defines answerability (one
+possible query value), ambiguity (both values possible) and
+contradiction (no satisfying assignment). The canonical signed
+constraint set defines split membership; the solver output never enters
+model features. Following correction of the initial loss, readout and
+gradient-flow problems, training used answerable examples only. The
+scaled run used 12,000 training, 1,000 validation, 1,000 calibration and
+2,000 balanced-mixture test theories per seed for cortical widths 128
+and 256, five seeds each. The eight-layer cortex was trained for 60
+epochs with AdamW (learning rate 0.002, batch 256), cross-entropy plus
+0.025 times residual energy, gradient clipping at 5, and
+validation-based checkpoint selection. Recurrent monitoring heads were
+fitted for 24 epochs with reconstruction error and a 0.01 KL penalty.
+The historical pilot and initial trial were smaller and are not
+equivalent training comparisons.
+
+With encoded input \(s_0\) and hierarchical states \(s_j\), layer
+residuals are \(r_j=s_{j-1}-g_j(s_j)\). Six inferential steps (step size
+0.22) minimize weighted residual energy with a top-layer quadratic
+prior. Four computational channels each aggregate two adjacent layer
+residuals. In fresh evaluation, frozen original weights were loaded and
+original feedback-off class predictions reproduced exactly; new
+reference, calibration and test splits contained 800, 800 and 1,000
+theories per seed, disjoint from original splits. The median log-energy
+\(m_{kz}\) at step \(k\) and channel \(z\) defines a two-sided rank
+\(q_{kz}=F_{kz}(|e_{kz}-m_{kz}|)\) from the clean reference
+distribution, with smoothed empirical endpoints. The anomaly score is
+\(A=\sum_{k,z}q_{kz}/24\), and confidence uncertainty rank \(U\) is
+derived from \(1-\max_y p(y\mid x)\). The fusion score is \((A+U)/2\).
+Optional feedback uses
+
+\[c_{k+1,z}=0.5c_{kz}+0.5\,\mathrm{clip}((q_{kz}-0.9)/0.1,0,1),\qquad \pi_{k+1,j}=\exp(-c_{k+1,g(j)}).\]
+
+Local, pooled, reversed, off and dose-matched uniform/permuted or yoked
+controls were compared. Each variant used separate clean calibration of
+the 95th percentile; all executed six steps. The subsequent supervised
+frozen-controller run used 4,800 mixed training, 800 validation, 800
+clean calibration and 1,200 mixed test systems per seed, with five
+seeds. This run trained a local gate and score head while freezing the
+cortex; it is not clean-only monitoring.
+
+\subsection{Atlas audit and overlap
+prior}\label{atlas-audit-and-overlap-prior}
+
+We parsed the provided cellular JSON archive and joined injection
+identifiers exactly to the supplied metadata. Count matrices retain
+unmatched records and original labels. Duplicate signatures were
+assessed within slices; no injection-volume or sampling normalization
+was possible with the missing fields. The mouse analysis computed
+squared singular-value shares of the original 185 × 838
+projection-density matrix before and after column centring. Species and
+measurements were not pooled.
+
+From published Table S6 {[}6{]} we extracted the 156 × 156
+distribution-zone IoU matrix and four published PSZ composition rows.
+Average-linkage hierarchical clustering on Euclidean distances of IoU
+profiles provided four provisional groups. Published illustrative target
+anchors were used to label them: 9/46d(21), V1c(68), ENTO(101) and
+F1(117). Group sizes were 49, 39, 13 and 55, respectively; clustering
+sensitivity was assessed by alternative distance/linkage choices. Mean
+pairwise IoU between groups was converted to a positive doubly
+stochastic matrix by iterative row/column scaling. The fixed order
+PSZ2-like, PSZ4-like, PSZ1-like, PSZ3-like was heuristic. No spatial
+cell registration, directed synapse estimate or electrophysiological
+calibration was performed.
+
+\subsection{Final synthetic benchmark}\label{final-synthetic-benchmark}
+
+Eight Boolean variables permit eight unary positions and 28 unordered
+pair positions. Each theory samples distinct positions, takes labels
+compatible with a random assignment and, for contradictions, flips a
+randomly selected relation before rejecting any theory that remains
+satisfiable. The generator samples queries and rejects until the
+requested category is obtained via exhaustive enumeration of \(2^8\)
+assignments. It balances the four output labels and constraint count
+within each independent split. Train/validation/calibration/IID test
+used four to eight constraints; OOD used ten to thirteen. No signed
+constraint-set key crosses these partitions. A paired stress set flips
+one existing relation in every IID test theory and relabels; changed
+theories are distinct from all previously generated signed constraint
+sets but their parent IDs are preserved. Dataset seed 2026121705 and all
+generated tensors and metadata are provided.
+
+Inputs are eight nodes with three indicators (unary zero, unary one,
+query) and an eight-by-eight-by-two binary symmetric edge tensor for XOR
+values zero and one. A shared relational graph encoder with hidden size
+96 transforms the nodes and performs four recurrent updates using a
+gated recurrent unit on concatenated degree-normalized messages for the
+two edge types. Query-node, mean, maximum and minimum node states form
+four evidence slots. The raw relation indicators, not solver labels or
+proof annotations, enter the encoder.
+
+\subsection{Gated routing
+architecture}\label{gated-routing-architecture}
+
+For slot state \(z_i\), trainable linear maps define queries \(q_i\),
+keys \(k_i\) and values \(v_i\). For adaptive routing, a positive prior
+\(P\) modifies content-based attention:
+
+\[W_{ij}=\mathrm{softmax}_j(q_i^\top k_j/\sqrt{h}+\log P_{ij}),\qquad m_i=\sum_j W_{ij}v_j.\]
+
+A gate \(g_i=\sigma(G[z_i,m_i,|z_i-m_i|])\) controls the residual
+update:
+
+\[z_i\leftarrow\mathrm{LayerNorm}(z_i+g_i\odot m_i).\]
+
+Three integration steps precede concatenation and a two-layer
+classifier. Static routing sets \(W=P\); the off arm sets \(W=I\),
+allowing within-slot updates and shared concatenated readout but no
+inter-slot messaging. Uniform prior is \(P_{ij}=1/4\). Atlas-adaptive
+and uniform-adaptive use identical trainable capacity. Two simultaneous
+row/column permutations of the atlas are fixed (zero-index orders
+{[}2,0,3,1{]} and {[}3,2,1,0{]}) to alter slot alignment while
+preserving weighted topology. Static and off conditions have inactive
+query/key parameters, even though the instantiated parameter counts are
+identical. Additional interventions retain atlas-adaptive-trained
+weights and substitute off, uniform-adaptive or the first permutation at
+inference, with independent reconstruction of calibration thresholds.
+
+All seven conditions use five initialization seeds (0--4), fixed data,
+batch size 256, hidden width 96, AdamW learning rate 0.001 and weight
+decay 0.01, at most 25 epochs, gradient clipping at 5 and early stopping
+after five non-improving validation cross-entropy epochs. Synthetic
+models predict four supervised classes. On the same synthetic data,
+multinomial logistic regression (500 maximum iterations) and ExtraTrees
+(200 trees, minimum leaf size 2) use flattened node and upper-triangle
+edge indicators; no test tuning. Logistic regression repeated fits are
+deterministic and not independent experiments.
+
+\subsection{External dataset and
+comparison}\label{external-dataset-and-comparison}
+
+The ProofWriter release V2020.12.3 open-world depth-five subset {[}7{]}
+provides natural-language theories and true/false/unknown queries. We
+deterministically selected 1,600 training theories; 482 development
+theories were separated into validation (166), reference (155) and
+calibration (161) groups using normalized theory-text hashing. The final
+supervised experiment uses training (33,520 queries), validation
+(3,496), calibration (3,452) and all 948 test theories (20,030);
+reference was used only historically. Normalized theory hashes are
+disjoint across selected splits. Raw context and question text are the
+only model inputs, not labels, depth or proof fields. Historical
+predictive hierarchy features were clean-training TF-IDF context/query
+n-grams followed by 128-dimensional truncated singular value
+decomposition.
+
+For final routing arms, frozen microsoft/deberta-v3-small (revision\newline
+a36c739020e01763fe789b4b85e2df55d6180012) {[}11{]} processes query
+followed by context, up to 384 tokens, truncating only context. Four
+pooled vectors are initial-token, masked mean, maximum and minimum
+last-layer hidden states; each passes through the same learned
+projection, LayerNorm and GELU. Three-class cross-entropy learns both
+known answers and unknown. Full supervised DeBERTa fine-tuning uses the
+same labelled train/validation sets, three epochs, batch 16, AdamW
+0.00002, mixed precision and gradient clipping at 1. The checkpoint with
+the lowest validation cross-entropy is retained. Three seeds (0--2) were
+budgeted; all are reported. The tokenizer was run in slow mode with
+Transformers 4.57.3 and SentencePiece 0.2.1 to avoid the preceding
+runtime incompatibility. Final GPU logs record Tesla T4 and PyTorch
+2.14.1+cu130, Python 3.13.18 for the routing runs. Frozen features and
+trained weights are regenerated by the supplied scripts or retained on
+the original Drive; they are not in the submitted result ZIPs.
+
+\subsection{Metrics, statistics and execution
+integrity}\label{metrics-statistics-and-execution-integrity}
+
+For final synthetic models, unanswerability score is the sum of
+ambiguity and contradiction probabilities; for external three-class
+models it is the unknown probability. AUROC and average precision
+(AUPRC) quantify discrimination of unknown or unanswerable versus known;
+subtype one-versus-rest AUROC uses the corresponding class probability,
+while subtype-versus-known AUROC uses the unknown score on that
+restricted subset. Known accuracy uses the argmax over known classes
+before deferral. Native accuracy uses the full class argmax. Deferral
+threshold is the higher empirical 95th percentile of unknown scores on
+known calibration examples; scores strictly higher are deferred. Risk at
+85\% coverage uses the lowest-score floor of 0.85 times test size and
+counts all incorrect known answers and all unanswerable examples as
+errors. AURC averages risk over ranked coverage. Ties use stable
+ordering. Counterfactual pair statistics join by parent ID.
+
+The protocol fixes primary paired AUROC differences (atlas-adaptive
+minus uniform-adaptive) for synthetic OOD and external test. Five-seed
+mean differences and two-sided descriptive Student t intervals use four
+degrees of freedom. A paired group bootstrap with 300 resamples samples
+test theory IDs with replacement, retaining all associated questions,
+and averages seed-specific paired AUROC differences within each
+resample. Percentile intervals quantify test-group variation conditional
+on the five fitted seeds; the seeds share test data and cannot be
+interpreted as five independent sampled populations. Secondary
+comparisons are exploratory without multiplicity correction. Neither
+non-significance nor confidence intervals spanning zero prove
+equivalence. We report all planned conditions and seeds, without
+selection on test performance.
+
+The returned V5 archives contain 35 trained routing conditions per task,
+ten baseline fits and three fine-tuned DeBERTa runs. All 630
+routing/baseline metric rows were independently recalculated from
+exported predictions and calibration, with maximum absolute discrepancy
+below \(5\times10^{-7}\). Fine-tuned DeBERTa AUROC, AUPRC and thresholds
+were independently verified from exported scores; native three-class
+accuracy is read from run metrics because full class probabilities were
+not exported for this comparator. Input and core code hashes in the
+routing configs matched the supplied release; external cached feature
+bytes and trained weights were not delivered and could not be
+independently hashed or rerun here. This is an audit of reported
+outputs, not a fresh GPU retraining. Supplementary Tables 1--4 summarize
+all retrained routing arms, the primary contrasts and paired
+counterfactual outcomes.
+
+\section{Data availability}\label{data-availability}
+
+The private research package contains generated tensors and labels,
+selected ProofWriter splits, historical and final predictions,
+cell-record aggregates, the reconstructed atlas prior and provenance.
+The original ProofWriter release is available at
+\url{https://aristo-data-public.s3.amazonaws.com/proofwriter/proofwriter-dataset-V2020.12.3.zip}.
+Published macaque data and supplementary metadata are available via
+refs. {[}6,8{]}, including the underlying Table S6 from the journal. The
+original large all-cells archive remains with the authors and is not
+duplicated. The Allen mouse atlas is accessible through
+\url{https://portal.brain-map.org/}. Confirm source licenses and
+redistribution terms before placing biological or benchmark data in a
+public archive.
+
+\section{Code availability}\label{code-availability}
+
+The accompanying private reproducibility package includes Python source,
+original prototype scripts, versioned computational runs, notebooks for
+Colab, biological extraction and reconstruction, source data for
+figures, metrics verification and instructions. The original repository
+is \url{https://github.com/cristianmi24/Metaclaustrum-main}. The updated
+release has not been published there or deposited with a DOI. GPU
+checkpoints and cached features excluded by the export notebooks remain
+to be collected from the original Drive or regenerated. The code and
+data availability statements must be updated with permanent links before
+publication.
+
+\section{Author declarations}\label{author-declarations}
+
+No new human or animal experiments were performed; the study uses
+existing published atlas data and computational benchmarks. Authors must
+confirm affiliations, correspondence, contributions, funding, competing
+interests, and applicable data-use and ethics declarations before
+submission. OpenAI ChatGPT assisted with code development, data
+analysis, manuscript drafting and figure generation; the authors are
+responsible for verifying all analyses and the final manuscript. The
+research protocol was fixed in a versioned working package before V5
+execution but was not publicly preregistered.
+
+\section{References}\label{references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Geifman, Y. \& El-Yaniv, R. Selective classification for deep neural
+  networks. \emph{Adv. Neural Inf. Process. Syst.} \textbf{30} (2017).
+  \url{https://arxiv.org/abs/1705.08500}
+\item
+  Rao, R. P. N. \& Ballard, D. H. Predictive coding in the visual
+  cortex: a functional interpretation of some extra-classical
+  receptive-field effects. \emph{Nat. Neurosci.} \textbf{2}, 79--87
+  (1999). \url{https://doi.org/10.1038/4580}
+\item
+  Jackson, J. et al.~Inhibitory control of prefrontal cortex by the
+  claustrum. \emph{Neuron} \textbf{99}, 1029--1039.e4 (2018).
+  \url{https://doi.org/10.1016/j.neuron.2018.07.031}
+\item
+  White, M. G. et al.~Anterior cingulate cortex input to the claustrum
+  is required for top-down action control. \emph{Cell Rep.} \textbf{22},
+  84--95 (2018). \url{https://doi.org/10.1016/j.celrep.2017.12.023}
+\item
+  Madden, M. B. et al.~A role for the claustrum in cognitive control.
+  \emph{Trends Cogn. Sci.} \textbf{26}, 1133--1152 (2022).
+  \url{https://doi.org/10.1016/j.tics.2022.09.006}
+\item
+  Lei, Y. et al.~Single-cell spatial transcriptome atlas and whole-brain
+  connectivity of the macaque claustrum. \emph{Cell} \textbf{188},
+  3863--3881.e25 (2025). \url{https://doi.org/10.1016/j.cell.2025.02.037}
+\item
+  Tafjord, O., Dalvi, B. \& Clark, P. ProofWriter: generating
+  implications, proofs, and abductive statements over natural language.
+  \emph{Findings of ACL-IJCNLP}, 3621--3634 (2021).
+  \url{https://doi.org/10.18653/v1/2021.findings-acl.317}
+\item
+  Shen, Z. Macaque Claustrum Connectome, Single-cell, and Spatial
+  Transcriptomics Dataset. Brain Science Data Center, Chinese Academy of
+  Sciences (2025). \url{https://doi.org/10.12412/BSDC.1714460320.30001}
+\item
+  Oh, S. W. et al.~A mesoscale connectome of the mouse brain.
+  \emph{Nature} \textbf{508}, 207--214 (2014).
+  \url{https://doi.org/10.1038/nature13186}
+\item
+  Lein, E. S. et al.~Genome-wide atlas of gene expression in the adult
+  mouse brain. \emph{Nature} \textbf{445}, 168--176 (2007).
+  \url{https://doi.org/10.1038/nature05470}
+\item
+  He, P., Gao, J. \& Chen, W. DeBERTaV3: improving DeBERTa using
+  ELECTRA-style pre-training with gradient-disentangled embedding
+  sharing. \emph{International Conference on Learning Representations}
+  (2023). \url{https://arxiv.org/abs/2111.09543}
+\end{enumerate}
+
+\end{document}
